@@ -6,3 +6,4 @@
 
 2026-07-07 -- Defined mastery as diagnostic application rather than definition recall. Reason: linguistics concepts are learned by resolving contrasts and applying tests to data.
 
+2026-07-07 -- Kept the first repository local rather than publishing immediately. Reason: the concept inventory and governance model should stabilize before the project is made public.

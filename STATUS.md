@@ -1,6 +1,6 @@
 # Linguistics Mastery Graph
 
-**Status:** Initial local scaffold
+**Status:** Local scaffold committed on `main`
 **Last Updated:** 2026-07-07
 
 ## Project Summary
@@ -14,10 +14,18 @@ Schema-first mastery graph for linguistics. The first spine is CGEL Core: catego
 - [x] CGEL Core seed graph added.
 - [x] Validator, builder, and quality scripts added.
 - [x] Static graph explorer added.
+- [x] Local git repository initialized.
 - [ ] Public repository decision made.
 - [ ] GitHub Pages or hosted viewer decision made.
 - [ ] Learner-state/SRS layer designed.
 - [ ] First learner-facing mastery tasks piloted.
+
+## Current Counts
+
+- Nodes: 28
+- Typed edges: 97
+- Levels: foundation, core, intermediate, advanced
+- Validation: `python3 scripts/validate.py data/cgel-core.json schema/graph.schema.json`; `python3 scripts/build_graph.py data data/graph.json`; `python3 scripts/validate.py data/graph.json schema/graph.schema.json`; `python3 scripts/quality.py data/graph.json`
 
 ## Next Actions
 
@@ -25,4 +33,3 @@ Schema-first mastery graph for linguistics. The first spine is CGEL Core: catego
 2. Decide whether to publish the scaffold publicly.
 3. Add a learner evidence schema before building SRS or AI-tutor layers.
 4. Connect selected mastery nodes to lingputation codebooks and English Constructionary entries.
-
