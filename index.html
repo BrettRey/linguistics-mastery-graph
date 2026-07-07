@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linguistics Mastery Graph</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --panel: #fffdf8;
+      --ink: #22201c;
+      --muted: #686159;
+      --line: #d8d0c5;
+      --accent: #0f766e;
+      --accent-2: #b45309;
+      --accent-3: #7c3aed;
+      --accent-4: #be123c;
+      --shadow: 0 1px 2px rgba(20, 18, 16, 0.12);
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 720;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    input,
+    select,
+    button {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    input {
+      width: min(320px, 48vw);
+      padding: 0 10px;
+    }
+
+    select,
+    button {
+      padding: 0 9px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 320px minmax(460px, 1fr) 380px;
+      min-height: calc(100vh - 74px);
+    }
+
+    aside,
+    section {
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .list-panel {
+      border-right: 1px solid var(--line);
+      background: #fbf8f1;
+      overflow: auto;
+    }
+
+    .node-list {
+      display: grid;
+      gap: 1px;
+    }
+
+    .node-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 11px 14px;
+      border: 0;
+      border-bottom: 1px solid rgba(216, 208, 197, 0.72);
+      border-radius: 0;
+      background: transparent;
+      text-align: left;
+    }
+
+    .node-row:hover,
+    .node-row.selected {
+      background: #eee7db;
+    }
+
+    .node-row strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    .node-row span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .graph-panel {
+      position: relative;
+      overflow: hidden;
+      background: #fffdf8;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: calc(100vh - 74px);
+      min-height: 640px;
+    }
+
+    .edge {
+      stroke: #bdb5aa;
+      stroke-width: 1.2;
+      opacity: 0.42;
+    }
+
+    .edge.prerequisite_of {
+      stroke: #0f766e;
+    }
+
+    .edge.contrasts_with {
+      stroke: #be123c;
+      stroke-dasharray: 6 5;
+    }
+
+    .edge.applies_to {
+      stroke: #7c3aed;
+      stroke-dasharray: 2 4;
+    }
+
+    .edge.depends_on {
+      stroke: #b45309;
+    }
+
+    .node circle {
+      stroke: #fffdf8;
+      stroke-width: 2;
+      filter: drop-shadow(0 1px 1px rgba(20, 18, 16, 0.24));
+    }
+
+    .node text {
+      font-size: 12px;
+      fill: var(--ink);
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: #fffdf8;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+
+    .node.selected circle {
+      stroke: var(--ink);
+      stroke-width: 3;
+    }
+
+    .detail-panel {
+      border-left: 1px solid var(--line);
+      background: #fbf8f1;
+      overflow: auto;
+      padding: 18px;
+    }
+
+    .detail h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .detail p {
+      color: var(--ink);
+      line-height: 1.45;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .field {
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .field h3 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plain-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .plain-list li + li {
+      margin-top: 7px;
+    }
+
+    .empty {
+      padding: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 1120px) {
+      main {
+        grid-template-columns: 280px minmax(360px, 1fr);
+      }
+
+      .detail-panel {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        max-height: 42vh;
+      }
+    }
+
+    @media (max-width: 760px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        justify-content: stretch;
+      }
+
+      input,
+      select,
+      button {
+        flex: 1 1 140px;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .list-panel {
+        max-height: 240px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      svg {
+        height: 64vh;
+        min-height: 520px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Linguistics Mastery Graph</h1>
+      <div class="meta" id="graphMeta">Loading graph</div>
+    </div>
+    <div class="toolbar" aria-label="Graph controls">
+      <input id="search" type="search" placeholder="Search nodes">
+      <select id="levelFilter" aria-label="Level filter">
+        <option value="">All levels</option>
+      </select>
+      <select id="typeFilter" aria-label="Type filter">
+        <option value="">All types</option>
+      </select>
+      <button id="resetButton" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="list-panel">
+      <div class="node-list" id="nodeList"></div>
+    </aside>
+    <section class="graph-panel" aria-label="Graph">
+      <svg id="graph" role="img"></svg>
+    </section>
+    <aside class="detail-panel">
+      <div class="detail" id="detail"></div>
+    </aside>
+  </main>
+
+  <script>
+    const LEVEL_ORDER = ["foundation", "core", "intermediate", "advanced"];
+    const TYPE_COLORS = {
+      concept: "#0f766e",
+      distinction: "#be123c",
+      category: "#7c3aed",
+      function: "#b45309",
+      phrase: "#2563eb",
+      structure: "#4d7c0f",
+      phenomenon: "#c2410c",
+      artifact: "#334155"
+    };
+
+    const state = {
+      graph: null,
+      selectedId: null,
+      search: "",
+      level: "",
+      type: ""
+    };
+
+    const byId = (id) => document.getElementById(id);
+    const labelFor = (id) => state.graph.nodesById.get(id)?.label || id;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function visibleNodes() {
+      const q = state.search.trim().toLowerCase();
+      return state.graph.nodes.filter((node) => {
+        if (state.level && node.level !== state.level) return false;
+        if (state.type && node.type !== state.type) return false;
+        if (!q) return true;
+        return [
+          node.label,
+          node.id,
+          node.type,
+          node.level,
+          node.description,
+          ...(node.tags || [])
+        ].join(" ").toLowerCase().includes(q);
+      });
+    }
+
+    function renderFilters() {
+      const levels = [...new Set(state.graph.nodes.map((node) => node.level))]
+        .sort((a, b) => LEVEL_ORDER.indexOf(a) - LEVEL_ORDER.indexOf(b));
+      const types = [...new Set(state.graph.nodes.map((node) => node.type))].sort();
+      byId("levelFilter").insertAdjacentHTML("beforeend", levels.map((level) => (
+        `<option value="${escapeHtml(level)}">${escapeHtml(level)}</option>`
+      )).join(""));
+      byId("typeFilter").insertAdjacentHTML("beforeend", types.map((type) => (
+        `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`
+      )).join(""));
+    }
+
+    function renderList(nodes) {
+      byId("nodeList").innerHTML = nodes.map((node) => `
+        <button class="node-row ${node.id === state.selectedId ? "selected" : ""}" data-id="${escapeHtml(node.id)}" type="button">
+          <span>
+            <strong>${escapeHtml(node.label)}</strong>
+            <span>${escapeHtml(node.id)}</span>
+          </span>
+          <span class="badge">${escapeHtml(node.level)}</span>
+        </button>
+      `).join("") || `<div class="empty">No matching nodes.</div>`;
+
+      byId("nodeList").querySelectorAll("button[data-id]").forEach((button) => {
+        button.addEventListener("click", () => selectNode(button.dataset.id));
+      });
+    }
+
+    function layout(nodes) {
+      const graphEl = byId("graph");
+      const width = graphEl.clientWidth || 900;
+      const height = graphEl.clientHeight || 700;
+      const columns = LEVEL_ORDER.filter((level) => nodes.some((node) => node.level === level));
+      const xStep = width / Math.max(columns.length, 1);
+      const positions = new Map();
+
+      columns.forEach((level, columnIndex) => {
+        const columnNodes = nodes
+          .filter((node) => node.level === level)
+          .sort((a, b) => a.type.localeCompare(b.type) || a.label.localeCompare(b.label));
+        const yStep = height / (columnNodes.length + 1);
+        columnNodes.forEach((node, rowIndex) => {
+          positions.set(node.id, {
+            x: Math.max(80, Math.min(width - 80, xStep * columnIndex + xStep / 2)),
+            y: Math.max(44, Math.min(height - 44, yStep * (rowIndex + 1)))
+          });
+        });
+      });
+
+      return { width, height, positions };
+    }
+
+    function renderGraph(nodes) {
+      const svg = byId("graph");
+      const nodeIds = new Set(nodes.map((node) => node.id));
+      const { width, height, positions } = layout(nodes);
+      const edges = state.graph.edges.filter((edge) => nodeIds.has(edge.source) && nodeIds.has(edge.target));
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+      const edgeMarkup = edges.map((edge) => {
+        const source = positions.get(edge.source);
+        const target = positions.get(edge.target);
+        if (!source || !target) return "";
+        return `<line class="edge ${escapeHtml(edge.type)}" x1="${source.x}" y1="${source.y}" x2="${target.x}" y2="${target.y}"><title>${escapeHtml(edge.type)}: ${escapeHtml(labelFor(edge.source))} -> ${escapeHtml(labelFor(edge.target))}</title></line>`;
+      }).join("");
+
+      const nodeMarkup = nodes.map((node) => {
+        const position = positions.get(node.id);
+        const label = node.label.length > 18 ? `${node.label.slice(0, 17)}...` : node.label;
+        return `
+          <g class="node ${node.id === state.selectedId ? "selected" : ""}" data-id="${escapeHtml(node.id)}" transform="translate(${position.x}, ${position.y})">
+            <circle r="15" fill="${TYPE_COLORS[node.type] || "#555"}"></circle>
+            <text x="21" y="4">${escapeHtml(label)}</text>
+            <title>${escapeHtml(node.label)} (${escapeHtml(node.type)}, ${escapeHtml(node.level)})</title>
+          </g>
+        `;
+      }).join("");
+
+      svg.innerHTML = `<g>${edgeMarkup}</g><g>${nodeMarkup}</g>`;
+      svg.querySelectorAll(".node[data-id]").forEach((group) => {
+        group.addEventListener("click", () => selectNode(group.dataset.id));
+      });
+    }
+
+    function relationList(node, field) {
+      const values = node[field] || [];
+      if (!values.length) return "<span class=\"badge\">None</span>";
+      return `<div class="chips">${values.map((id) => `<span class="badge">${escapeHtml(labelFor(id))}</span>`).join("")}</div>`;
+    }
+
+    function renderDetail() {
+      const node = state.graph.nodesById.get(state.selectedId) || visibleNodes()[0];
+      if (!node) {
+        byId("detail").innerHTML = `<div class="empty">No node selected.</div>`;
+        return;
+      }
+      state.selectedId = node.id;
+      const diagnostics = node.diagnostics.map((item) => `<li><strong>${escapeHtml(item.prompt)}</strong><br>${escapeHtml(item.expected_use)}</li>`).join("");
+      const examples = node.examples.map((item) => `<li><strong>${escapeHtml(item.text)}</strong><br>${escapeHtml(item.kind)}; ${escapeHtml(item.note)}</li>`).join("");
+      const tasks = node.mastery_tasks.map((item) => `<li><strong>${escapeHtml(item.kind)}:</strong> ${escapeHtml(item.prompt)}<br>${escapeHtml(item.success_criteria)}</li>`).join("");
+
+      byId("detail").innerHTML = `
+        <h2>${escapeHtml(node.label)}</h2>
+        <div class="chips" style="margin-top: 9px;">
+          <span class="badge">${escapeHtml(node.type)}</span>
+          <span class="badge">${escapeHtml(node.level)}</span>
+          <span class="badge">${escapeHtml(node.id)}</span>
+        </div>
+        <p>${escapeHtml(node.description)}</p>
+        <div class="field"><h3>Prerequisites</h3>${relationList(node, "prerequisites")}</div>
+        <div class="field"><h3>Confusables</h3>${relationList(node, "confusables")}</div>
+        <div class="field"><h3>Diagnostics</h3><ul class="plain-list">${diagnostics}</ul></div>
+        <div class="field"><h3>Examples</h3><ul class="plain-list">${examples}</ul></div>
+        <div class="field"><h3>Mastery Tasks</h3><ul class="plain-list">${tasks}</ul></div>
+        <div class="field"><h3>Sources</h3><div class="chips">${node.sources.map((id) => `<span class="badge">${escapeHtml(id)}</span>`).join("")}</div></div>
+      `;
+    }
+
+    function selectNode(id) {
+      state.selectedId = id;
+      render();
+    }
+
+    function render() {
+      const nodes = visibleNodes();
+      if (!nodes.some((node) => node.id === state.selectedId)) {
+        state.selectedId = nodes[0]?.id || null;
+      }
+      renderList(nodes);
+      renderGraph(nodes);
+      renderDetail();
+    }
+
+    async function loadGraph() {
+      const response = await fetch("data/graph.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`Could not load data/graph.json: ${response.status}`);
+      const graph = await response.json();
+      graph.nodesById = new Map(graph.nodes.map((node) => [node.id, node]));
+      state.graph = graph;
+      state.selectedId = graph.nodes[0]?.id || null;
+      byId("graphMeta").textContent = `${graph.nodes.length} nodes, ${graph.edges.length} typed edges`;
+      renderFilters();
+      render();
+    }
+
+    byId("search").addEventListener("input", (event) => {
+      state.search = event.target.value;
+      render();
+    });
+    byId("levelFilter").addEventListener("change", (event) => {
+      state.level = event.target.value;
+      render();
+    });
+    byId("typeFilter").addEventListener("change", (event) => {
+      state.type = event.target.value;
+      render();
+    });
+    byId("resetButton").addEventListener("click", () => {
+      state.search = "";
+      state.level = "";
+      state.type = "";
+      byId("search").value = "";
+      byId("levelFilter").value = "";
+      byId("typeFilter").value = "";
+      render();
+    });
+    window.addEventListener("resize", () => state.graph && renderGraph(visibleNodes()));
+
+    loadGraph().catch((error) => {
+      byId("graphMeta").textContent = "Graph load failed";
+      byId("detail").innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1946 @@
+{
+  "schema_version": "0.1.0",
+  "graph_id": "linguistics-mastery",
+  "title": "Linguistics Mastery Graph",
+  "description": "Combined mastery graph assembled from local spines. Initial content is CGEL Core.",
+  "generated_from": [
+    "data/cgel-core.json"
+  ],
+  "sources": [
+    {
+      "id": "cgel",
+      "kind": "book",
+      "title": "The Cambridge Grammar of the English Language",
+      "locator": "Huddleston and Pullum 2002."
+    },
+    {
+      "id": "cgelbank-doc",
+      "kind": "documentation",
+      "title": "CGELBank documentation",
+      "locator": "tools/CGELbank/Reynolds, Schneider, Arora - 2022 - CGELBank documentation copy.pdf"
+    },
+    {
+      "id": "cgelbank-paper-2023",
+      "kind": "paper",
+      "title": "Unified syntactic annotation of English in the CGEL framework",
+      "locator": "tools/CGELbank/Reynolds, Arora, Schneider - 2023 - Unified syntactic annotation of English in the CGEL framework copy.pdf"
+    },
+    {
+      "id": "constructed",
+      "kind": "constructed",
+      "title": "Constructed examples for mastery tasks",
+      "locator": "Created for this graph; not empirical attestations."
+    },
+    {
+      "id": "lingputation-registry-cgelbank",
+      "kind": "registry",
+      "title": "CGELBank core category/function codebook",
+      "locator": "tools/lingputation-codebook-registry/data/codebooks/cgelbank-category-function-core/codebook.json"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "artifact.cgelbank",
+      "type": "artifact",
+      "label": "CGELBank",
+      "level": "intermediate",
+      "description": "A CGEL-based English syntax annotation project and treebanking target, useful here as an applied mastery environment.",
+      "prerequisites": [
+        "distinction.category-function",
+        "structure.projection-spine",
+        "phrase.clause"
+      ],
+      "confusables": [],
+      "diagnostics": [
+        {
+          "id": "annotation-target",
+          "prompt": "Ask whether the task is learning the grammar distinction or applying it under the CGELBank annotation standard.",
+          "expected_use": "Treat CGELBank as a standardized application target, not as a replacement for the grammar itself."
+        }
+      ],
+      "examples": [
+        {
+          "text": "eat apples",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation uses this expression to show category/function annotation in a small tree."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "cgelbank-core-annotation",
+          "kind": "annotate",
+          "prompt": "Annotate a small tree with category and function labels under the core CGELBank conventions.",
+          "success_criteria": "Uses node categories, incoming-edge functions, projection layers, and uncertainty flags consistently with the codebook."
+        }
+      ],
+      "sources": [
+        "cgelbank-doc",
+        "cgelbank-paper-2023",
+        "lingputation-registry-cgelbank"
+      ],
+      "related_codebooks": [
+        "cgelbank-category-function-core"
+      ],
+      "tags": [
+        "artifact",
+        "treebank",
+        "cgelbank"
+      ]
+    },
+    {
+      "id": "category.determinative",
+      "type": "category",
+      "label": "Determinative",
+      "level": "core",
+      "description": "A lexical category whose members commonly function as determiners in nominal structure.",
+      "prerequisites": [
+        "category.lexical-category",
+        "distinction.category-function"
+      ],
+      "confusables": [
+        "function.determiner",
+        "category.noun"
+      ],
+      "diagnostics": [
+        {
+          "id": "category-not-function",
+          "prompt": "Ask whether the label classifies the word itself or its role in a larger nominal.",
+          "expected_use": "Classify words like 'the' and 'some' as determinatives when the issue is category; use determiner for the function."
+        }
+      ],
+      "examples": [
+        {
+          "text": "some children",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation uses this expression in discussing projected structure over determinative and noun material."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "determinative-vs-determiner",
+          "kind": "contrast",
+          "prompt": "Explain why 'some' can be a determinative by category and a determiner by function.",
+          "success_criteria": "Keeps lexical category and syntactic function separate."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "cgelbank-doc"
+      ],
+      "tags": [
+        "category",
+        "nominal"
+      ]
+    },
+    {
+      "id": "category.lexical-category",
+      "type": "category",
+      "label": "Lexical Category",
+      "level": "core",
+      "description": "A category for lexical items, such as noun, verb, determinative, adjective, adverb, or preposition.",
+      "prerequisites": [
+        "distinction.category-function"
+      ],
+      "confusables": [
+        "category.phrasal-category",
+        "function.head"
+      ],
+      "diagnostics": [
+        {
+          "id": "word-level-category",
+          "prompt": "Ask whether the label classifies a lexical item rather than a larger phrase.",
+          "expected_use": "Use lexical categories for words and lexical heads, not for their whole projections."
+        }
+      ],
+      "examples": [
+        {
+          "text": "children",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed lexical item that can be classified as a noun."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "sort-lexical-categories",
+          "kind": "identify",
+          "prompt": "Sort five words into lexical categories and flag any case needing context.",
+          "success_criteria": "Uses distributional evidence and allows context-sensitive category assignment where needed."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "category"
+      ]
+    },
+    {
+      "id": "category.noun",
+      "type": "category",
+      "label": "Noun",
+      "level": "core",
+      "description": "A lexical category whose members characteristically head nominal projections.",
+      "prerequisites": [
+        "category.lexical-category"
+      ],
+      "confusables": [
+        "phrase.np",
+        "phrase.nom"
+      ],
+      "diagnostics": [
+        {
+          "id": "nominal-head",
+          "prompt": "Check whether the word can head a nominal expression and combine with determiners or modifiers.",
+          "expected_use": "Use syntactic distribution rather than meaning alone."
+        }
+      ],
+      "examples": [
+        {
+          "text": "children",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed noun used as the lexical head of a nominal."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "noun-vs-np",
+          "kind": "contrast",
+          "prompt": "In 'the children', identify the noun and the NP and state how they differ.",
+          "success_criteria": "Marks 'children' as lexical and the whole expression as phrase-level."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "category",
+        "nominal"
+      ]
+    },
+    {
+      "id": "category.phrasal-category",
+      "type": "category",
+      "label": "Phrasal Category",
+      "level": "core",
+      "description": "A category for a phrase-level constituent, such as NP, VP, PP, Nom, or Clause.",
+      "prerequisites": [
+        "distinction.category-function",
+        "concept.constituent"
+      ],
+      "confusables": [
+        "category.lexical-category",
+        "phrase.np",
+        "phrase.vp"
+      ],
+      "diagnostics": [
+        {
+          "id": "phrase-level-unit",
+          "prompt": "Ask whether the unit can contain dependents and function inside a larger construction.",
+          "expected_use": "Use phrase labels for projected constituents rather than individual lexical heads."
+        }
+      ],
+      "examples": [
+        {
+          "text": "the children",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed noun phrase with a determiner and nominal head."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "lexical-vs-phrasal",
+          "kind": "contrast",
+          "prompt": "Explain why a lexical noun and a larger NP receive different category labels.",
+          "success_criteria": "Identifies the word-level head and the phrase-level projection separately."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "category",
+        "phrase"
+      ]
+    },
+    {
+      "id": "category.preposition",
+      "type": "category",
+      "label": "Preposition",
+      "level": "core",
+      "description": "A lexical category that heads preposition phrases and can take a range of complement types.",
+      "prerequisites": [
+        "category.lexical-category"
+      ],
+      "confusables": [
+        "phrase.pp",
+        "function.modifier",
+        "function.complement"
+      ],
+      "diagnostics": [
+        {
+          "id": "pp-head",
+          "prompt": "Ask whether the word heads a PP rather than merely marking a semantic relation.",
+          "expected_use": "Classify the head as preposition and analyze the larger PP separately."
+        }
+      ],
+      "examples": [
+        {
+          "text": "after dinner",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed PP headed by a preposition."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "preposition-vs-pp",
+          "kind": "contrast",
+          "prompt": "In 'after dinner', identify the preposition and the PP.",
+          "success_criteria": "Labels the word-level head separately from the phrase-level constituent."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "category",
+        "preposition"
+      ]
+    },
+    {
+      "id": "category.verb",
+      "type": "category",
+      "label": "Verb",
+      "level": "core",
+      "description": "A lexical category whose members characteristically head verb phrases.",
+      "prerequisites": [
+        "category.lexical-category"
+      ],
+      "confusables": [
+        "phrase.vp",
+        "phrase.clause"
+      ],
+      "diagnostics": [
+        {
+          "id": "vp-head",
+          "prompt": "Check whether the item heads a VP and can take complements licensed by the verb.",
+          "expected_use": "Use distribution and valency rather than action meaning alone."
+        }
+      ],
+      "examples": [
+        {
+          "text": "eat apples",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation uses 'eat apples' to illustrate a verb heading a phrase with an object."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "verb-vs-vp",
+          "kind": "contrast",
+          "prompt": "In 'eat apples', identify the verb and the VP and explain why both labels are needed.",
+          "success_criteria": "Distinguishes the lexical head from the phrase it heads."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "cgelbank-doc"
+      ],
+      "tags": [
+        "category",
+        "verbal"
+      ]
+    },
+    {
+      "id": "concept.constituent",
+      "type": "concept",
+      "label": "Constituent",
+      "level": "foundation",
+      "description": "A word or group of words functioning as a structural unit inside a larger expression.",
+      "prerequisites": [
+        "concept.syntax"
+      ],
+      "confusables": [
+        "phrase.np",
+        "phrase.vp"
+      ],
+      "diagnostics": [
+        {
+          "id": "movement-substitution",
+          "prompt": "Test whether a string behaves as a unit under movement or substitution.",
+          "expected_use": "Use constituency tests as evidence, not as definitions that automatically settle every case."
+        }
+      ],
+      "examples": [
+        {
+          "text": "very old houses",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed string containing smaller and larger candidate constituents."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "find-constituent-boundaries",
+          "kind": "annotate",
+          "prompt": "Mark two plausible constituents in a short phrase and give one diagnostic for each.",
+          "success_criteria": "Uses a structural test and does not equate every adjacent word sequence with a constituent."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "foundation",
+        "syntax"
+      ]
+    },
+    {
+      "id": "concept.grammar",
+      "type": "concept",
+      "label": "Grammar",
+      "level": "foundation",
+      "description": "The system of structural regularities that licenses and constrains linguistic expressions.",
+      "prerequisites": [
+        "concept.language"
+      ],
+      "confusables": [
+        "concept.syntax"
+      ],
+      "diagnostics": [
+        {
+          "id": "descriptive-vs-prescriptive",
+          "prompt": "Decide whether a claim describes a pattern or recommends a social norm.",
+          "expected_use": "Classify descriptive grammar claims separately from prescriptive usage advice."
+        }
+      ],
+      "examples": [
+        {
+          "text": "The committee has decided.",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed example suitable for structural rather than prescriptive analysis."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "classify-grammar-claim",
+          "kind": "contrast",
+          "prompt": "Contrast a descriptive grammar statement with a prescriptive rule about the same sentence.",
+          "success_criteria": "Keeps social evaluation separate from structural licensing."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "concept.language",
+      "type": "concept",
+      "label": "Language",
+      "level": "foundation",
+      "description": "A system of linguistic forms and patterns used for communication and social action.",
+      "prerequisites": [],
+      "confusables": [
+        "concept.grammar"
+      ],
+      "diagnostics": [
+        {
+          "id": "system-vs-token",
+          "prompt": "Separate the language system from one uttered sentence.",
+          "expected_use": "Identify the sentence as an instance and the grammar as the system that licenses patterns."
+        }
+      ],
+      "examples": [
+        {
+          "text": "They arrived late.",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed sentence used as a token that can be analyzed by a grammar."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "separate-system-instance",
+          "kind": "explain",
+          "prompt": "Explain why a sentence is evidence about a language but is not itself the whole language.",
+          "success_criteria": "Distinguishes a linguistic system from an observed token without treating grammar as prescriptive advice."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "concept.syntax",
+      "type": "concept",
+      "label": "Syntax",
+      "level": "foundation",
+      "description": "The part of grammar concerned with how words and phrases combine into larger structures.",
+      "prerequisites": [
+        "concept.grammar"
+      ],
+      "confusables": [
+        "concept.constituent"
+      ],
+      "diagnostics": [
+        {
+          "id": "combination-question",
+          "prompt": "Ask whether the issue concerns how expressions combine.",
+          "expected_use": "Treat ordering, grouping, and dependency relations as syntactic questions."
+        }
+      ],
+      "examples": [
+        {
+          "text": "the old house on the hill",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed phrase with nested grouping possibilities."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "identify-syntactic-question",
+          "kind": "identify",
+          "prompt": "Given three questions about a sentence, identify which one is syntactic and say why.",
+          "success_criteria": "Selects the question about combination or grouping and rejects semantic-only or spelling-only questions."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "foundation",
+        "syntax"
+      ]
+    },
+    {
+      "id": "distinction.category-function",
+      "type": "distinction",
+      "label": "Category vs Function",
+      "level": "core",
+      "description": "A category says what kind of constituent something is; a function says what role it has in a larger structure.",
+      "prerequisites": [
+        "concept.constituent"
+      ],
+      "confusables": [
+        "category.lexical-category",
+        "category.phrasal-category",
+        "function.head"
+      ],
+      "diagnostics": [
+        {
+          "id": "what-kind-vs-what-role",
+          "prompt": "Ask whether the label answers 'what kind of unit is this?' or 'what job is it doing here?'",
+          "expected_use": "Classify NP, VP, N, and V as categories; Head, Subject, Object, and Modifier as functions."
+        }
+      ],
+      "examples": [
+        {
+          "text": "eat apples",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation uses this as a branching-and-labeling example where the verb heads the VP and the NP bears object function."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "separate-category-function",
+          "kind": "contrast",
+          "prompt": "For a two-word verb phrase, give one category label and one function label and explain the difference.",
+          "success_criteria": "Does not use a function label as a constituent category or a category label as a function."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "cgelbank-doc",
+        "lingputation-registry-cgelbank"
+      ],
+      "related_codebooks": [
+        "cgelbank-category-function-core"
+      ],
+      "tags": [
+        "category",
+        "function",
+        "cgelbank"
+      ]
+    },
+    {
+      "id": "function.complement",
+      "type": "function",
+      "label": "Complement Function",
+      "level": "core",
+      "description": "A dependent function for material licensed by a head as part of the construction it heads.",
+      "prerequisites": [
+        "distinction.category-function",
+        "function.head"
+      ],
+      "confusables": [
+        "function.modifier",
+        "function.object"
+      ],
+      "applies_to": [
+        "concept.constituent"
+      ],
+      "diagnostics": [
+        {
+          "id": "licensed-dependent",
+          "prompt": "Ask whether the head selects or licenses the dependent in the relevant construction.",
+          "expected_use": "Use complement for licensed dependents, while distinguishing object as a more specific function."
+        }
+      ],
+      "examples": [
+        {
+          "text": "depend on evidence",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed VP where a PP can be analyzed as a complement of the verb."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "complement-evidence",
+          "kind": "explain",
+          "prompt": "Give evidence that a dependent is a complement rather than a modifier.",
+          "success_criteria": "Connects the dependent to licensing by the head rather than optional descriptive status alone."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed",
+        "lingputation-registry-cgelbank"
+      ],
+      "tags": [
+        "function",
+        "failure-zone"
+      ]
+    },
+    {
+      "id": "function.determiner",
+      "type": "function",
+      "label": "Determiner Function",
+      "level": "core",
+      "description": "A function in nominal structure, often borne by determinatives such as 'the' or 'some'.",
+      "prerequisites": [
+        "distinction.category-function",
+        "category.determinative",
+        "phrase.np"
+      ],
+      "confusables": [
+        "category.determinative",
+        "function.modifier"
+      ],
+      "applies_to": [
+        "phrase.np"
+      ],
+      "diagnostics": [
+        {
+          "id": "nominal-determination",
+          "prompt": "Ask whether the constituent is functioning to determine the nominal expression.",
+          "expected_use": "Assign Determiner as a function and determinative as a category where appropriate."
+        }
+      ],
+      "examples": [
+        {
+          "text": "some children",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation uses this expression in its projection discussion; 'some' is useful for the category/function contrast."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "det-function-category",
+          "kind": "contrast",
+          "prompt": "Analyze 'some' in 'some children' by category and function.",
+          "success_criteria": "Gives determinative for the lexical category and determiner for the function."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "cgelbank-doc"
+      ],
+      "tags": [
+        "function",
+        "nominal"
+      ]
+    },
+    {
+      "id": "function.head",
+      "type": "function",
+      "label": "Head Function",
+      "level": "core",
+      "description": "The function borne by the central element that determines the distributional character of a headed construction.",
+      "prerequisites": [
+        "distinction.category-function"
+      ],
+      "confusables": [
+        "category.lexical-category",
+        "category.phrasal-category"
+      ],
+      "applies_to": [
+        "concept.constituent"
+      ],
+      "diagnostics": [
+        {
+          "id": "distributional-center",
+          "prompt": "Ask which element determines what kind of larger constituent is formed.",
+          "expected_use": "Assign Head as a function, not as a lexical category."
+        }
+      ],
+      "examples": [
+        {
+          "text": "eat apples",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation treats the verb as Head in the VP example."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "find-head",
+          "kind": "identify",
+          "prompt": "Find the head in an NP, VP, and PP and state the category of each headed phrase.",
+          "success_criteria": "Assigns Head as a function and separately gives the category of the head and phrase."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "cgelbank-doc"
+      ],
+      "tags": [
+        "function"
+      ]
+    },
+    {
+      "id": "function.modifier",
+      "type": "function",
+      "label": "Modifier Function",
+      "level": "core",
+      "description": "A dependent function for material that modifies a head or larger constituent without being licensed as a core complement.",
+      "prerequisites": [
+        "distinction.category-function",
+        "function.head"
+      ],
+      "confusables": [
+        "function.complement",
+        "phrase.pp"
+      ],
+      "applies_to": [
+        "concept.constituent"
+      ],
+      "diagnostics": [
+        {
+          "id": "optional-dependent",
+          "prompt": "Ask whether the dependent supplies optional descriptive or circumstantial information.",
+          "expected_use": "Treat the test as evidence, while checking construction-specific policies for hard cases."
+        }
+      ],
+      "examples": [
+        {
+          "text": "old houses",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed nominal where 'old' functions as modifier."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "modifier-vs-complement",
+          "kind": "contrast",
+          "prompt": "Compare one modifier and one complement and say what evidence supports the analysis.",
+          "success_criteria": "Uses role in structure rather than category of the dependent alone."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed",
+        "lingputation-registry-cgelbank"
+      ],
+      "tags": [
+        "function",
+        "failure-zone"
+      ]
+    },
+    {
+      "id": "function.object",
+      "type": "function",
+      "label": "Object Function",
+      "level": "core",
+      "description": "A complement function characteristically associated with the object of a verb or preposition.",
+      "prerequisites": [
+        "function.complement",
+        "phrase.vp",
+        "phrase.np"
+      ],
+      "confusables": [
+        "phrase.np",
+        "function.subject",
+        "function.complement"
+      ],
+      "applies_to": [
+        "phrase.vp",
+        "phrase.pp"
+      ],
+      "diagnostics": [
+        {
+          "id": "object-role",
+          "prompt": "Ask whether the NP is functioning as object in relation to a head.",
+          "expected_use": "Assign Object as a function only in the relevant structural relation."
+        }
+      ],
+      "examples": [
+        {
+          "text": "eat apples",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation uses this example with 'apples' bearing object function."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "object-category-function",
+          "kind": "annotate",
+          "prompt": "Mark the object in a VP and give its category separately.",
+          "success_criteria": "Identifies Object as function and NP or other phrase type as category."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "cgelbank-doc"
+      ],
+      "tags": [
+        "function",
+        "clause"
+      ]
+    },
+    {
+      "id": "function.subject",
+      "type": "function",
+      "label": "Subject Function",
+      "level": "core",
+      "description": "A clause-level function associated with the subject position and subject-predicate organization.",
+      "prerequisites": [
+        "distinction.category-function",
+        "phrase.clause",
+        "phrase.np"
+      ],
+      "confusables": [
+        "phrase.np",
+        "function.object"
+      ],
+      "applies_to": [
+        "phrase.clause"
+      ],
+      "diagnostics": [
+        {
+          "id": "clause-function",
+          "prompt": "Ask which constituent bears the subject role in the clause.",
+          "expected_use": "Do not equate subject with NP; an NP can bear different functions in different clauses."
+        }
+      ],
+      "examples": [
+        {
+          "text": "The children ate apples.",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed clause where 'The children' functions as subject."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "subject-not-np",
+          "kind": "contrast",
+          "prompt": "Explain why 'The children' can be an NP by category and Subject by function.",
+          "success_criteria": "Uses the category/function distinction and identifies the clause-level relation."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "function",
+        "clause"
+      ]
+    },
+    {
+      "id": "phrase.clause",
+      "type": "phrase",
+      "label": "Clause",
+      "level": "core",
+      "description": "A clause-level constituent built around predication, typically involving subject and predicator structure.",
+      "prerequisites": [
+        "category.phrasal-category",
+        "phrase.vp"
+      ],
+      "confusables": [
+        "phrase.vp",
+        "function.subject"
+      ],
+      "diagnostics": [
+        {
+          "id": "subject-predicate-structure",
+          "prompt": "Ask whether the unit has clause-level predication rather than only a VP.",
+          "expected_use": "Distinguish whole clauses from their VP heads."
+        }
+      ],
+      "examples": [
+        {
+          "text": "The children ate apples.",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed clause with subject NP and VP."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "clause-vs-vp",
+          "kind": "contrast",
+          "prompt": "Identify the clause and the VP in a short example and explain the boundary difference.",
+          "success_criteria": "Separates whole-clause structure from the VP projection."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "phrase",
+        "clause"
+      ]
+    },
+    {
+      "id": "phrase.nom",
+      "type": "phrase",
+      "label": "Nominal",
+      "level": "core",
+      "description": "A nominal projection below the NP level, typically headed by a noun or a smaller nominal.",
+      "prerequisites": [
+        "category.phrasal-category",
+        "category.noun"
+      ],
+      "confusables": [
+        "phrase.np",
+        "category.noun"
+      ],
+      "diagnostics": [
+        {
+          "id": "nominal-layer",
+          "prompt": "Ask whether the constituent is the nominal head layer inside an NP.",
+          "expected_use": "Use Nom for the nominal projection and NP for the larger noun phrase."
+        }
+      ],
+      "examples": [
+        {
+          "text": "old houses",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed nominal consisting of modifier plus noun head."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "nom-vs-np",
+          "kind": "contrast",
+          "prompt": "Explain the difference between Nom and NP in a phrase with a determiner.",
+          "success_criteria": "Identifies the nominal layer and the larger NP layer without collapsing them."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "phrase",
+        "nominal"
+      ]
+    },
+    {
+      "id": "phrase.np",
+      "type": "phrase",
+      "label": "Noun Phrase",
+      "level": "core",
+      "description": "A phrase-level nominal constituent that can bear functions such as subject, object, complement, or modifier.",
+      "prerequisites": [
+        "category.phrasal-category",
+        "phrase.nom"
+      ],
+      "confusables": [
+        "category.noun",
+        "phrase.nom",
+        "function.subject",
+        "function.object"
+      ],
+      "diagnostics": [
+        {
+          "id": "np-distribution",
+          "prompt": "Check whether the expression occupies positions characteristic of noun phrases.",
+          "expected_use": "Use NP as a phrasal category, not as a function label."
+        }
+      ],
+      "examples": [
+        {
+          "text": "some children",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation uses this expression in discussing unary branching and projection layers."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "np-function-context",
+          "kind": "apply",
+          "prompt": "Put the same NP in subject and object position and say what stays the same and what changes.",
+          "success_criteria": "Keeps NP as category constant while changing the function assigned in the larger clause."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "cgelbank-doc"
+      ],
+      "tags": [
+        "phrase",
+        "nominal"
+      ]
+    },
+    {
+      "id": "phrase.pp",
+      "type": "phrase",
+      "label": "Preposition Phrase",
+      "level": "core",
+      "description": "A phrase headed by a preposition, commonly functioning as complement or modifier.",
+      "prerequisites": [
+        "category.phrasal-category",
+        "category.preposition"
+      ],
+      "confusables": [
+        "category.preposition",
+        "function.modifier",
+        "function.complement"
+      ],
+      "diagnostics": [
+        {
+          "id": "pp-vs-function",
+          "prompt": "Ask whether the label names the phrase type or its syntactic role.",
+          "expected_use": "Analyze PP as category and then separately assign modifier or complement when appropriate."
+        }
+      ],
+      "examples": [
+        {
+          "text": "in the garden",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed PP that can function as a modifier in a larger phrase or clause."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "pp-category-function",
+          "kind": "apply",
+          "prompt": "Use the same PP as a complement in one sentence and as a modifier in another.",
+          "success_criteria": "Keeps PP category constant while assigning different functions by context."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed"
+      ],
+      "tags": [
+        "phrase",
+        "preposition"
+      ]
+    },
+    {
+      "id": "phrase.vp",
+      "type": "phrase",
+      "label": "Verb Phrase",
+      "level": "core",
+      "description": "A phrase headed by a verb, often functioning as head within clause structure.",
+      "prerequisites": [
+        "category.phrasal-category",
+        "category.verb"
+      ],
+      "confusables": [
+        "category.verb",
+        "phrase.clause"
+      ],
+      "diagnostics": [
+        {
+          "id": "verb-projection",
+          "prompt": "Ask whether the unit includes the verb plus its complements or modifiers.",
+          "expected_use": "Use VP for the projected phrase and V for the lexical head."
+        }
+      ],
+      "examples": [
+        {
+          "text": "eat apples",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation uses this as an example of a VP headed by a verb with an object."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "vp-boundary",
+          "kind": "annotate",
+          "prompt": "Mark the VP in a simple clause and distinguish it from the whole clause.",
+          "success_criteria": "Includes the verbal projection and excludes the subject when the target is VP."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "cgelbank-doc"
+      ],
+      "tags": [
+        "phrase",
+        "verbal"
+      ]
+    },
+    {
+      "id": "structure.binary-branching",
+      "type": "structure",
+      "label": "Binary Branching",
+      "level": "intermediate",
+      "description": "A tree configuration where a node has two children, commonly used for head-dependent structure.",
+      "prerequisites": [
+        "concept.constituent",
+        "function.head"
+      ],
+      "confusables": [
+        "structure.unary-branching",
+        "structure.coordination"
+      ],
+      "diagnostics": [
+        {
+          "id": "two-child-configuration",
+          "prompt": "Ask whether the structural relation is represented by two immediate daughters.",
+          "expected_use": "Distinguish ordinary headed branching from required unary projection and non-headed coordination."
+        }
+      ],
+      "examples": [
+        {
+          "text": "eat apples",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation uses this expression as a simple branching-and-labeling example."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "binary-head-dependent",
+          "kind": "annotate",
+          "prompt": "Annotate a simple head-dependent phrase with two immediate daughters.",
+          "success_criteria": "Labels the node categories and assigns Head and dependent functions separately."
+        }
+      ],
+      "sources": [
+        "cgelbank-doc"
+      ],
+      "tags": [
+        "structure",
+        "cgelbank"
+      ]
+    },
+    {
+      "id": "structure.coordination",
+      "type": "structure",
+      "label": "Coordination",
+      "level": "intermediate",
+      "description": "A structure joining coordinate elements; in CGELBank it is treated as a non-headed category in the core codebook.",
+      "prerequisites": [
+        "concept.constituent",
+        "distinction.category-function"
+      ],
+      "confusables": [
+        "function.head",
+        "structure.binary-branching"
+      ],
+      "diagnostics": [
+        {
+          "id": "coordinate-elements",
+          "prompt": "Ask whether the structure joins coordinate elements rather than a head and dependent.",
+          "expected_use": "Do not force a single Head analysis where the annotation standard treats coordination as non-headed."
+        }
+      ],
+      "examples": [
+        {
+          "text": "tea and coffee",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed coordination of two nominal elements."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "coordination-not-headed",
+          "kind": "contrast",
+          "prompt": "Compare a head-dependent phrase with a coordination and explain why the analyses differ.",
+          "success_criteria": "Identifies coordination as a distinct structural type and avoids assigning Head merely by position."
+        }
+      ],
+      "sources": [
+        "cgel",
+        "constructed",
+        "lingputation-registry-cgelbank"
+      ],
+      "related_codebooks": [
+        "cgelbank-category-function-core"
+      ],
+      "tags": [
+        "structure",
+        "cgelbank"
+      ]
+    },
+    {
+      "id": "structure.gap",
+      "type": "structure",
+      "label": "Gap",
+      "level": "advanced",
+      "description": "A representation of missing or displaced material in a tree, treated as a named difficulty zone in CGELBank validation.",
+      "prerequisites": [
+        "phrase.clause",
+        "structure.coordination",
+        "artifact.cgelbank"
+      ],
+      "confusables": [
+        "function.object",
+        "structure.coordination"
+      ],
+      "diagnostics": [
+        {
+          "id": "displaced-or-unexpressed",
+          "prompt": "Ask whether the analysis requires an unexpressed position linked to expressed material.",
+          "expected_use": "Treat gap analysis as an advanced annotation decision requiring source-specific policy."
+        }
+      ],
+      "examples": [
+        {
+          "text": "Kim likes tea and Pat coffee.",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed example of a coordination pattern that can raise gap-analysis questions."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "flag-gap-zone",
+          "kind": "apply",
+          "prompt": "Flag whether an example belongs in the gap/displacement failure zone and say what extra policy is needed.",
+          "success_criteria": "Does not infer a gap analysis from surface absence alone; cites the need for CGELBank policy or adjudication."
+        }
+      ],
+      "sources": [
+        "cgelbank-paper-2023",
+        "lingputation-registry-cgelbank",
+        "constructed"
+      ],
+      "related_codebooks": [
+        "cgelbank-category-function-core"
+      ],
+      "tags": [
+        "structure",
+        "failure-zone",
+        "cgelbank"
+      ]
+    },
+    {
+      "id": "structure.projection-spine",
+      "type": "structure",
+      "label": "Projection Spine",
+      "level": "intermediate",
+      "description": "The layered structural path from lexical head through phrase-level projections in a CGELBank-style tree.",
+      "prerequisites": [
+        "category.lexical-category",
+        "category.phrasal-category",
+        "function.head"
+      ],
+      "confusables": [
+        "structure.unary-branching",
+        "structure.binary-branching"
+      ],
+      "diagnostics": [
+        {
+          "id": "lexical-to-phrasal-path",
+          "prompt": "Trace how a lexical head projects through phrase-level categories.",
+          "expected_use": "Preserve required intermediate layers rather than collapsing the head directly into the top phrase."
+        }
+      ],
+      "examples": [
+        {
+          "text": "some children",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation uses this expression when explaining that unary projection nodes are not omitted."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "draw-projection-spine",
+          "kind": "annotate",
+          "prompt": "Draw the category path for a simple nominal expression under CGELBank-style projection assumptions.",
+          "success_criteria": "Includes the relevant lexical and phrasal layers and labels Head relations separately."
+        }
+      ],
+      "sources": [
+        "cgelbank-doc",
+        "lingputation-registry-cgelbank"
+      ],
+      "related_codebooks": [
+        "cgelbank-category-function-core"
+      ],
+      "tags": [
+        "structure",
+        "cgelbank"
+      ]
+    },
+    {
+      "id": "structure.unary-branching",
+      "type": "structure",
+      "label": "Unary Branching",
+      "level": "intermediate",
+      "description": "A tree configuration where a node has a single child, often needed to represent required projection layers.",
+      "prerequisites": [
+        "structure.projection-spine"
+      ],
+      "confusables": [
+        "structure.binary-branching"
+      ],
+      "diagnostics": [
+        {
+          "id": "single-child-layer",
+          "prompt": "Ask whether a required projection layer has only one child.",
+          "expected_use": "Retain the layer when the annotation standard requires it."
+        }
+      ],
+      "examples": [
+        {
+          "text": "some children",
+          "kind": "source-backed",
+          "source_id": "cgelbank-doc",
+          "note": "CGELBank documentation discusses this expression in connection with unary branches."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "retain-unary-node",
+          "kind": "repair",
+          "prompt": "Repair a tree that collapses a required unary projection layer.",
+          "success_criteria": "Adds the missing layer and explains why it is required by the annotation target."
+        }
+      ],
+      "sources": [
+        "cgelbank-doc",
+        "lingputation-registry-cgelbank"
+      ],
+      "tags": [
+        "structure",
+        "cgelbank"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "applies-to.function.complement.concept.constituent",
+      "type": "applies_to",
+      "source": "function.complement",
+      "target": "concept.constituent"
+    },
+    {
+      "id": "applies-to.function.determiner.phrase.np",
+      "type": "applies_to",
+      "source": "function.determiner",
+      "target": "phrase.np"
+    },
+    {
+      "id": "applies-to.function.head.concept.constituent",
+      "type": "applies_to",
+      "source": "function.head",
+      "target": "concept.constituent"
+    },
+    {
+      "id": "applies-to.function.modifier.concept.constituent",
+      "type": "applies_to",
+      "source": "function.modifier",
+      "target": "concept.constituent"
+    },
+    {
+      "id": "applies-to.function.object.phrase.pp",
+      "type": "applies_to",
+      "source": "function.object",
+      "target": "phrase.pp"
+    },
+    {
+      "id": "applies-to.function.object.phrase.vp",
+      "type": "applies_to",
+      "source": "function.object",
+      "target": "phrase.vp"
+    },
+    {
+      "id": "applies-to.function.subject.phrase.clause",
+      "type": "applies_to",
+      "source": "function.subject",
+      "target": "phrase.clause"
+    },
+    {
+      "id": "contrasts-with.category.determinative.category.noun",
+      "type": "contrasts_with",
+      "source": "category.determinative",
+      "target": "category.noun"
+    },
+    {
+      "id": "contrasts-with.category.determinative.function.determiner",
+      "type": "contrasts_with",
+      "source": "category.determinative",
+      "target": "function.determiner"
+    },
+    {
+      "id": "contrasts-with.category.lexical-category.category.phrasal-category",
+      "type": "contrasts_with",
+      "source": "category.lexical-category",
+      "target": "category.phrasal-category"
+    },
+    {
+      "id": "contrasts-with.category.lexical-category.distinction.category-function",
+      "type": "contrasts_with",
+      "source": "category.lexical-category",
+      "target": "distinction.category-function"
+    },
+    {
+      "id": "contrasts-with.category.lexical-category.function.head",
+      "type": "contrasts_with",
+      "source": "category.lexical-category",
+      "target": "function.head"
+    },
+    {
+      "id": "contrasts-with.category.noun.phrase.nom",
+      "type": "contrasts_with",
+      "source": "category.noun",
+      "target": "phrase.nom"
+    },
+    {
+      "id": "contrasts-with.category.noun.phrase.np",
+      "type": "contrasts_with",
+      "source": "category.noun",
+      "target": "phrase.np"
+    },
+    {
+      "id": "contrasts-with.category.phrasal-category.distinction.category-function",
+      "type": "contrasts_with",
+      "source": "category.phrasal-category",
+      "target": "distinction.category-function"
+    },
+    {
+      "id": "contrasts-with.category.phrasal-category.function.head",
+      "type": "contrasts_with",
+      "source": "category.phrasal-category",
+      "target": "function.head"
+    },
+    {
+      "id": "contrasts-with.category.phrasal-category.phrase.np",
+      "type": "contrasts_with",
+      "source": "category.phrasal-category",
+      "target": "phrase.np"
+    },
+    {
+      "id": "contrasts-with.category.phrasal-category.phrase.vp",
+      "type": "contrasts_with",
+      "source": "category.phrasal-category",
+      "target": "phrase.vp"
+    },
+    {
+      "id": "contrasts-with.category.preposition.function.complement",
+      "type": "contrasts_with",
+      "source": "category.preposition",
+      "target": "function.complement"
+    },
+    {
+      "id": "contrasts-with.category.preposition.function.modifier",
+      "type": "contrasts_with",
+      "source": "category.preposition",
+      "target": "function.modifier"
+    },
+    {
+      "id": "contrasts-with.category.preposition.phrase.pp",
+      "type": "contrasts_with",
+      "source": "category.preposition",
+      "target": "phrase.pp"
+    },
+    {
+      "id": "contrasts-with.category.verb.phrase.clause",
+      "type": "contrasts_with",
+      "source": "category.verb",
+      "target": "phrase.clause"
+    },
+    {
+      "id": "contrasts-with.category.verb.phrase.vp",
+      "type": "contrasts_with",
+      "source": "category.verb",
+      "target": "phrase.vp"
+    },
+    {
+      "id": "contrasts-with.concept.constituent.concept.syntax",
+      "type": "contrasts_with",
+      "source": "concept.constituent",
+      "target": "concept.syntax"
+    },
+    {
+      "id": "contrasts-with.concept.constituent.phrase.np",
+      "type": "contrasts_with",
+      "source": "concept.constituent",
+      "target": "phrase.np"
+    },
+    {
+      "id": "contrasts-with.concept.constituent.phrase.vp",
+      "type": "contrasts_with",
+      "source": "concept.constituent",
+      "target": "phrase.vp"
+    },
+    {
+      "id": "contrasts-with.concept.grammar.concept.language",
+      "type": "contrasts_with",
+      "source": "concept.grammar",
+      "target": "concept.language"
+    },
+    {
+      "id": "contrasts-with.concept.grammar.concept.syntax",
+      "type": "contrasts_with",
+      "source": "concept.grammar",
+      "target": "concept.syntax"
+    },
+    {
+      "id": "contrasts-with.distinction.category-function.function.head",
+      "type": "contrasts_with",
+      "source": "distinction.category-function",
+      "target": "function.head"
+    },
+    {
+      "id": "contrasts-with.function.complement.function.modifier",
+      "type": "contrasts_with",
+      "source": "function.complement",
+      "target": "function.modifier"
+    },
+    {
+      "id": "contrasts-with.function.complement.function.object",
+      "type": "contrasts_with",
+      "source": "function.complement",
+      "target": "function.object"
+    },
+    {
+      "id": "contrasts-with.function.complement.phrase.pp",
+      "type": "contrasts_with",
+      "source": "function.complement",
+      "target": "phrase.pp"
+    },
+    {
+      "id": "contrasts-with.function.determiner.function.modifier",
+      "type": "contrasts_with",
+      "source": "function.determiner",
+      "target": "function.modifier"
+    },
+    {
+      "id": "contrasts-with.function.head.structure.coordination",
+      "type": "contrasts_with",
+      "source": "function.head",
+      "target": "structure.coordination"
+    },
+    {
+      "id": "contrasts-with.function.modifier.phrase.pp",
+      "type": "contrasts_with",
+      "source": "function.modifier",
+      "target": "phrase.pp"
+    },
+    {
+      "id": "contrasts-with.function.object.function.subject",
+      "type": "contrasts_with",
+      "source": "function.object",
+      "target": "function.subject"
+    },
+    {
+      "id": "contrasts-with.function.object.phrase.np",
+      "type": "contrasts_with",
+      "source": "function.object",
+      "target": "phrase.np"
+    },
+    {
+      "id": "contrasts-with.function.object.structure.gap",
+      "type": "contrasts_with",
+      "source": "function.object",
+      "target": "structure.gap"
+    },
+    {
+      "id": "contrasts-with.function.subject.phrase.clause",
+      "type": "contrasts_with",
+      "source": "function.subject",
+      "target": "phrase.clause"
+    },
+    {
+      "id": "contrasts-with.function.subject.phrase.np",
+      "type": "contrasts_with",
+      "source": "function.subject",
+      "target": "phrase.np"
+    },
+    {
+      "id": "contrasts-with.phrase.clause.phrase.vp",
+      "type": "contrasts_with",
+      "source": "phrase.clause",
+      "target": "phrase.vp"
+    },
+    {
+      "id": "contrasts-with.phrase.nom.phrase.np",
+      "type": "contrasts_with",
+      "source": "phrase.nom",
+      "target": "phrase.np"
+    },
+    {
+      "id": "contrasts-with.structure.binary-branching.structure.coordination",
+      "type": "contrasts_with",
+      "source": "structure.binary-branching",
+      "target": "structure.coordination"
+    },
+    {
+      "id": "contrasts-with.structure.binary-branching.structure.projection-spine",
+      "type": "contrasts_with",
+      "source": "structure.binary-branching",
+      "target": "structure.projection-spine"
+    },
+    {
+      "id": "contrasts-with.structure.binary-branching.structure.unary-branching",
+      "type": "contrasts_with",
+      "source": "structure.binary-branching",
+      "target": "structure.unary-branching"
+    },
+    {
+      "id": "contrasts-with.structure.coordination.structure.gap",
+      "type": "contrasts_with",
+      "source": "structure.coordination",
+      "target": "structure.gap"
+    },
+    {
+      "id": "contrasts-with.structure.projection-spine.structure.unary-branching",
+      "type": "contrasts_with",
+      "source": "structure.projection-spine",
+      "target": "structure.unary-branching"
+    },
+    {
+      "id": "prerequisite-of.artifact.cgelbank.structure.gap",
+      "type": "prerequisite_of",
+      "source": "artifact.cgelbank",
+      "target": "structure.gap"
+    },
+    {
+      "id": "prerequisite-of.category.determinative.function.determiner",
+      "type": "prerequisite_of",
+      "source": "category.determinative",
+      "target": "function.determiner"
+    },
+    {
+      "id": "prerequisite-of.category.lexical-category.category.determinative",
+      "type": "prerequisite_of",
+      "source": "category.lexical-category",
+      "target": "category.determinative"
+    },
+    {
+      "id": "prerequisite-of.category.lexical-category.category.noun",
+      "type": "prerequisite_of",
+      "source": "category.lexical-category",
+      "target": "category.noun"
+    },
+    {
+      "id": "prerequisite-of.category.lexical-category.category.preposition",
+      "type": "prerequisite_of",
+      "source": "category.lexical-category",
+      "target": "category.preposition"
+    },
+    {
+      "id": "prerequisite-of.category.lexical-category.category.verb",
+      "type": "prerequisite_of",
+      "source": "category.lexical-category",
+      "target": "category.verb"
+    },
+    {
+      "id": "prerequisite-of.category.lexical-category.structure.projection-spine",
+      "type": "prerequisite_of",
+      "source": "category.lexical-category",
+      "target": "structure.projection-spine"
+    },
+    {
+      "id": "prerequisite-of.category.noun.phrase.nom",
+      "type": "prerequisite_of",
+      "source": "category.noun",
+      "target": "phrase.nom"
+    },
+    {
+      "id": "prerequisite-of.category.phrasal-category.phrase.clause",
+      "type": "prerequisite_of",
+      "source": "category.phrasal-category",
+      "target": "phrase.clause"
+    },
+    {
+      "id": "prerequisite-of.category.phrasal-category.phrase.nom",
+      "type": "prerequisite_of",
+      "source": "category.phrasal-category",
+      "target": "phrase.nom"
+    },
+    {
+      "id": "prerequisite-of.category.phrasal-category.phrase.np",
+      "type": "prerequisite_of",
+      "source": "category.phrasal-category",
+      "target": "phrase.np"
+    },
+    {
+      "id": "prerequisite-of.category.phrasal-category.phrase.pp",
+      "type": "prerequisite_of",
+      "source": "category.phrasal-category",
+      "target": "phrase.pp"
+    },
+    {
+      "id": "prerequisite-of.category.phrasal-category.phrase.vp",
+      "type": "prerequisite_of",
+      "source": "category.phrasal-category",
+      "target": "phrase.vp"
+    },
+    {
+      "id": "prerequisite-of.category.phrasal-category.structure.projection-spine",
+      "type": "prerequisite_of",
+      "source": "category.phrasal-category",
+      "target": "structure.projection-spine"
+    },
+    {
+      "id": "prerequisite-of.category.preposition.phrase.pp",
+      "type": "prerequisite_of",
+      "source": "category.preposition",
+      "target": "phrase.pp"
+    },
+    {
+      "id": "prerequisite-of.category.verb.phrase.vp",
+      "type": "prerequisite_of",
+      "source": "category.verb",
+      "target": "phrase.vp"
+    },
+    {
+      "id": "prerequisite-of.concept.constituent.category.phrasal-category",
+      "type": "prerequisite_of",
+      "source": "concept.constituent",
+      "target": "category.phrasal-category"
+    },
+    {
+      "id": "prerequisite-of.concept.constituent.distinction.category-function",
+      "type": "prerequisite_of",
+      "source": "concept.constituent",
+      "target": "distinction.category-function"
+    },
+    {
+      "id": "prerequisite-of.concept.constituent.structure.binary-branching",
+      "type": "prerequisite_of",
+      "source": "concept.constituent",
+      "target": "structure.binary-branching"
+    },
+    {
+      "id": "prerequisite-of.concept.constituent.structure.coordination",
+      "type": "prerequisite_of",
+      "source": "concept.constituent",
+      "target": "structure.coordination"
+    },
+    {
+      "id": "prerequisite-of.concept.grammar.concept.syntax",
+      "type": "prerequisite_of",
+      "source": "concept.grammar",
+      "target": "concept.syntax"
+    },
+    {
+      "id": "prerequisite-of.concept.language.concept.grammar",
+      "type": "prerequisite_of",
+      "source": "concept.language",
+      "target": "concept.grammar"
+    },
+    {
+      "id": "prerequisite-of.concept.syntax.concept.constituent",
+      "type": "prerequisite_of",
+      "source": "concept.syntax",
+      "target": "concept.constituent"
+    },
+    {
+      "id": "prerequisite-of.distinction.category-function.artifact.cgelbank",
+      "type": "prerequisite_of",
+      "source": "distinction.category-function",
+      "target": "artifact.cgelbank"
+    },
+    {
+      "id": "prerequisite-of.distinction.category-function.category.determinative",
+      "type": "prerequisite_of",
+      "source": "distinction.category-function",
+      "target": "category.determinative"
+    },
+    {
+      "id": "prerequisite-of.distinction.category-function.category.lexical-category",
+      "type": "prerequisite_of",
+      "source": "distinction.category-function",
+      "target": "category.lexical-category"
+    },
+    {
+      "id": "prerequisite-of.distinction.category-function.category.phrasal-category",
+      "type": "prerequisite_of",
+      "source": "distinction.category-function",
+      "target": "category.phrasal-category"
+    },
+    {
+      "id": "prerequisite-of.distinction.category-function.function.complement",
+      "type": "prerequisite_of",
+      "source": "distinction.category-function",
+      "target": "function.complement"
+    },
+    {
+      "id": "prerequisite-of.distinction.category-function.function.determiner",
+      "type": "prerequisite_of",
+      "source": "distinction.category-function",
+      "target": "function.determiner"
+    },
+    {
+      "id": "prerequisite-of.distinction.category-function.function.head",
+      "type": "prerequisite_of",
+      "source": "distinction.category-function",
+      "target": "function.head"
+    },
+    {
+      "id": "prerequisite-of.distinction.category-function.function.modifier",
+      "type": "prerequisite_of",
+      "source": "distinction.category-function",
+      "target": "function.modifier"
+    },
+    {
+      "id": "prerequisite-of.distinction.category-function.function.subject",
+      "type": "prerequisite_of",
+      "source": "distinction.category-function",
+      "target": "function.subject"
+    },
+    {
+      "id": "prerequisite-of.distinction.category-function.structure.coordination",
+      "type": "prerequisite_of",
+      "source": "distinction.category-function",
+      "target": "structure.coordination"
+    },
+    {
+      "id": "prerequisite-of.function.complement.function.object",
+      "type": "prerequisite_of",
+      "source": "function.complement",
+      "target": "function.object"
+    },
+    {
+      "id": "prerequisite-of.function.head.function.complement",
+      "type": "prerequisite_of",
+      "source": "function.head",
+      "target": "function.complement"
+    },
+    {
+      "id": "prerequisite-of.function.head.function.modifier",
+      "type": "prerequisite_of",
+      "source": "function.head",
+      "target": "function.modifier"
+    },
+    {
+      "id": "prerequisite-of.function.head.structure.binary-branching",
+      "type": "prerequisite_of",
+      "source": "function.head",
+      "target": "structure.binary-branching"
+    },
+    {
+      "id": "prerequisite-of.function.head.structure.projection-spine",
+      "type": "prerequisite_of",
+      "source": "function.head",
+      "target": "structure.projection-spine"
+    },
+    {
+      "id": "prerequisite-of.phrase.clause.artifact.cgelbank",
+      "type": "prerequisite_of",
+      "source": "phrase.clause",
+      "target": "artifact.cgelbank"
+    },
+    {
+      "id": "prerequisite-of.phrase.clause.function.subject",
+      "type": "prerequisite_of",
+      "source": "phrase.clause",
+      "target": "function.subject"
+    },
+    {
+      "id": "prerequisite-of.phrase.clause.structure.gap",
+      "type": "prerequisite_of",
+      "source": "phrase.clause",
+      "target": "structure.gap"
+    },
+    {
+      "id": "prerequisite-of.phrase.nom.phrase.np",
+      "type": "prerequisite_of",
+      "source": "phrase.nom",
+      "target": "phrase.np"
+    },
+    {
+      "id": "prerequisite-of.phrase.np.function.determiner",
+      "type": "prerequisite_of",
+      "source": "phrase.np",
+      "target": "function.determiner"
+    },
+    {
+      "id": "prerequisite-of.phrase.np.function.object",
+      "type": "prerequisite_of",
+      "source": "phrase.np",
+      "target": "function.object"
+    },
+    {
+      "id": "prerequisite-of.phrase.np.function.subject",
+      "type": "prerequisite_of",
+      "source": "phrase.np",
+      "target": "function.subject"
+    },
+    {
+      "id": "prerequisite-of.phrase.vp.function.object",
+      "type": "prerequisite_of",
+      "source": "phrase.vp",
+      "target": "function.object"
+    },
+    {
+      "id": "prerequisite-of.phrase.vp.phrase.clause",
+      "type": "prerequisite_of",
+      "source": "phrase.vp",
+      "target": "phrase.clause"
+    },
+    {
+      "id": "prerequisite-of.structure.coordination.structure.gap",
+      "type": "prerequisite_of",
+      "source": "structure.coordination",
+      "target": "structure.gap"
+    },
+    {
+      "id": "prerequisite-of.structure.projection-spine.artifact.cgelbank",
+      "type": "prerequisite_of",
+      "source": "structure.projection-spine",
+      "target": "artifact.cgelbank"
+    },
+    {
+      "id": "prerequisite-of.structure.projection-spine.structure.unary-branching",
+      "type": "prerequisite_of",
+      "source": "structure.projection-spine",
+      "target": "structure.unary-branching"
+    }
+  ]
+}
