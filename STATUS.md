@@ -1,7 +1,7 @@
 # Linguistics Mastery Graph
 
-**Status:** Local scaffold committed on `main`
-**Last Updated:** 2026-07-07
+**Status:** Public scaffold on GitHub
+**Last Updated:** 2026-12-30
 
 ## Project Summary
 
@@ -15,7 +15,7 @@ Schema-first mastery graph for linguistics. The first spine is CGEL Core: catego
 - [x] Validator, builder, and quality scripts added.
 - [x] Static graph explorer added.
 - [x] Local git repository initialized.
-- [ ] Public repository decision made.
+- [x] Public repository decision made (public, 2026-12-30).
 - [ ] GitHub Pages or hosted viewer decision made.
 - [ ] Learner-state/SRS layer designed.
 - [ ] First learner-facing mastery tasks piloted.
@@ -30,6 +30,6 @@ Schema-first mastery graph for linguistics. The first spine is CGEL Core: catego
 ## Next Actions
 
 1. Add adjective/adverb nodes after the new grammaticality/variety foundation has been reviewed in the visual map.
-2. Decide whether to publish the scaffold publicly.
+2. Decide whether to host the viewer on GitHub Pages.
 3. Add a learner evidence schema before building SRS or AI-tutor layers.
 4. Connect selected mastery nodes to lingputation codebooks and English Constructionary entries.

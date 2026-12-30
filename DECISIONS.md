@@ -13,3 +13,5 @@
 2026-07-07 -- Split learner sequencing from model dependence in relationship semantics. Reason: `prerequisites` should mark likely prior mastery, while `depends_on` should mark conceptual or representational support that need not be a separate learner gate.
 
 2026-07-07 -- Added grammaticality, language variety, and standard variety to the foundation layer before broadening CGEL category inventory. Reason: CGEL Core should sit inside a variety-relative account of grammar and a grammaticality target that is distinct from raw acceptability, frequency, meaningfulness, and standardness.
+
+2026-12-30 -- Published the repository on GitHub. Brett: new repositories default to public. This replaces the 2026-07-07 decision to keep it local.
