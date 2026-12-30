@@ -13,7 +13,7 @@ The first spine is **CGEL Core**: a small graph of core English grammar concepts
 - `scripts/validate.py`: validates schemas and graph integrity.
 - `scripts/build_graph.py`: builds `data/graph.json` from graph/spine files.
 - `scripts/quality.py`: checks source grounding, mastery tasks, and dangling relationships.
-- `index.html`: static graph explorer.
+- `index.html`: static graph explorer with a level-lane visual map.
 
 ## Design Commitments
 
@@ -22,6 +22,14 @@ The first spine is **CGEL Core**: a small graph of core English grammar concepts
 - Examples are marked as source-backed or constructed.
 - Edges are typed; not every relation is a prerequisite.
 - CGELBank and the lingputation registry provide the first serious source backbone.
+
+## Relationship Semantics
+
+- `prerequisites`: learner sequencing. Use this when a learner should normally master the source node before attempting the target node.
+- `depends_on`: model dependence. Use this when a node is formulated in terms of another node, but the related node is not a separate sequencing gate.
+- `confusables`: diagnostic contrast. Use this for labels or analyses learners are likely to confuse; generated edges are symmetric.
+- `applies_to`: application scope. Use this when a function, method, or analysis applies to a target domain or structure.
+- `related_codebooks`: external codebook metadata. This does not generate graph edges until codebooks become first-class graph nodes.
 
 ## Workflow
 
@@ -43,4 +51,3 @@ Then open `http://localhost:8000/`.
 ## Status
 
 Initial local scaffold. No learner accounts, spaced-repetition engine, or AI tutor yet.
-

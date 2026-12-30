@@ -22,14 +22,14 @@ Schema-first mastery graph for linguistics. The first spine is CGEL Core: catego
 
 ## Current Counts
 
-- Nodes: 28
-- Typed edges: 97
+- Nodes: 31
+- Typed edges: 112
 - Levels: foundation, core, intermediate, advanced
 - Validation: `python3 scripts/validate.py data/cgel-core.json schema/graph.schema.json`; `python3 scripts/build_graph.py data data/graph.json`; `python3 scripts/validate.py data/graph.json schema/graph.schema.json`; `python3 scripts/quality.py data/graph.json`
 
 ## Next Actions
 
-1. Review the CGEL Core node inventory for missing or overbroad nodes.
+1. Add adjective/adverb nodes after the new grammaticality/variety foundation has been reviewed in the visual map.
 2. Decide whether to publish the scaffold publicly.
 3. Add a learner evidence schema before building SRS or AI-tutor layers.
 4. Connect selected mastery nodes to lingputation codebooks and English Constructionary entries.

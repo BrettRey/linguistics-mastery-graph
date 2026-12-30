@@ -6,16 +6,17 @@
   <title>Linguistics Mastery Graph</title>
   <style>
     :root {
-      --bg: #f7f5ef;
-      --panel: #fffdf8;
-      --ink: #22201c;
-      --muted: #686159;
-      --line: #d8d0c5;
-      --accent: #0f766e;
-      --accent-2: #b45309;
-      --accent-3: #7c3aed;
-      --accent-4: #be123c;
-      --shadow: 0 1px 2px rgba(20, 18, 16, 0.12);
+      --bg: #f5f7fa;
+      --panel: #ffffff;
+      --panel-2: #f8fafc;
+      --ink: #20242a;
+      --muted: #66717f;
+      --line: #d9e0e8;
+      --accent: #0b6bcb;
+      --accent-2: #a85512;
+      --accent-3: #6d4aff;
+      --accent-4: #c52f52;
+      --shadow: 0 1px 3px rgba(26, 32, 44, 0.14);
       color-scheme: light;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
@@ -107,7 +108,7 @@
 
     .list-panel {
       border-right: 1px solid var(--line);
-      background: #fbf8f1;
+      background: var(--panel-2);
       overflow: auto;
     }
 
@@ -124,7 +125,7 @@
       align-items: center;
       padding: 11px 14px;
       border: 0;
-      border-bottom: 1px solid rgba(216, 208, 197, 0.72);
+      border-bottom: 1px solid rgba(217, 224, 232, 0.82);
       border-radius: 0;
       background: transparent;
       text-align: left;
@@ -132,7 +133,7 @@
 
     .node-row:hover,
     .node-row.selected {
-      background: #eee7db;
+      background: #e9f1fb;
     }
 
     .node-row strong {
@@ -163,65 +164,167 @@
 
     .graph-panel {
       position: relative;
-      overflow: hidden;
-      background: #fffdf8;
+      overflow: auto;
+      background: var(--panel);
+    }
+
+    .map-key {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-width: 100%;
+      padding: 7px;
+      border: 1px solid var(--line);
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .key-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 24px;
+      padding: 0 7px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .key-line {
+      width: 24px;
+      height: 0;
+      border-top: 2px solid currentColor;
+    }
+
+    .key-line.prerequisite_of {
+      color: #0b6bcb;
+    }
+
+    .key-line.depends_on {
+      color: #a85512;
+    }
+
+    .key-line.contrasts_with {
+      color: #c52f52;
+      border-top-style: dashed;
+    }
+
+    .key-line.applies_to {
+      color: #6d4aff;
+      border-top-style: dotted;
     }
 
     svg {
       display: block;
       width: 100%;
+      min-width: 760px;
       height: calc(100vh - 74px);
       min-height: 640px;
     }
 
+    .level-band {
+      fill: #f7f9fc;
+      opacity: 0.72;
+    }
+
+    .level-band:nth-child(even) {
+      fill: #ffffff;
+    }
+
+    .level-rule {
+      stroke: var(--line);
+      stroke-width: 1;
+    }
+
+    .level-label {
+      fill: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
     .edge {
-      stroke: #bdb5aa;
-      stroke-width: 1.2;
-      opacity: 0.42;
+      fill: none;
+      stroke: #aeb8c5;
+      stroke-width: 1.35;
+      opacity: 0.3;
+      transition: opacity 120ms ease, stroke-width 120ms ease;
     }
 
     .edge.prerequisite_of {
-      stroke: #0f766e;
+      stroke: #0b6bcb;
     }
 
     .edge.contrasts_with {
-      stroke: #be123c;
+      stroke: #c52f52;
       stroke-dasharray: 6 5;
     }
 
     .edge.applies_to {
-      stroke: #7c3aed;
+      stroke: #6d4aff;
       stroke-dasharray: 2 4;
     }
 
     .edge.depends_on {
-      stroke: #b45309;
+      stroke: #a85512;
+    }
+
+    .edge.neighbor {
+      opacity: 0.82;
+      stroke-width: 2.05;
+    }
+
+    .edge.faded {
+      opacity: 0.08;
+    }
+
+    .node {
+      cursor: pointer;
+      transition: opacity 120ms ease;
+    }
+
+    .node-card {
+      fill: #ffffff;
+      stroke: #d8e0ea;
+      stroke-width: 1;
+      filter: drop-shadow(0 1px 2px rgba(26, 32, 44, 0.18));
     }
 
     .node circle {
-      stroke: #fffdf8;
+      stroke: #ffffff;
       stroke-width: 2;
-      filter: drop-shadow(0 1px 1px rgba(20, 18, 16, 0.24));
     }
 
     .node text {
       font-size: 12px;
       fill: var(--ink);
       pointer-events: none;
-      paint-order: stroke;
-      stroke: #fffdf8;
-      stroke-width: 3px;
-      stroke-linejoin: round;
+      stroke-width: 0;
     }
 
-    .node.selected circle {
+    .node.faded {
+      opacity: 0.34;
+    }
+
+    .node.neighbor .node-card {
+      stroke: #9fb3c9;
+      stroke-width: 1.4;
+    }
+
+    .node.selected .node-card {
       stroke: var(--ink);
-      stroke-width: 3;
+      stroke-width: 2;
     }
 
     .detail-panel {
       border-left: 1px solid var(--line);
-      background: #fbf8f1;
+      background: var(--panel-2);
       overflow: auto;
       padding: 18px;
     }
@@ -345,6 +448,12 @@
       <div class="node-list" id="nodeList"></div>
     </aside>
     <section class="graph-panel" aria-label="Graph">
+      <div class="map-key" aria-label="Relation legend">
+        <span class="key-item"><span class="key-line prerequisite_of"></span>prerequisite</span>
+        <span class="key-item"><span class="key-line depends_on"></span>depends</span>
+        <span class="key-item"><span class="key-line contrasts_with"></span>contrast</span>
+        <span class="key-item"><span class="key-line applies_to"></span>applies</span>
+      </div>
       <svg id="graph" role="img"></svg>
     </section>
     <aside class="detail-panel">
@@ -354,15 +463,25 @@
 
   <script>
     const LEVEL_ORDER = ["foundation", "core", "intermediate", "advanced"];
+    const TYPE_ORDER = ["concept", "distinction", "category", "phrase", "function", "structure", "phenomenon", "artifact"];
+    const NODE_HEIGHT = 34;
+    const NODE_WIDTH = 156;
+    const EDGE_COLORS = {
+      prerequisite_of: "#0b6bcb",
+      depends_on: "#a85512",
+      contrasts_with: "#c52f52",
+      applies_to: "#6d4aff"
+    };
+    const DIRECTED_EDGE_TYPES = new Set(["prerequisite_of", "depends_on", "applies_to"]);
     const TYPE_COLORS = {
-      concept: "#0f766e",
-      distinction: "#be123c",
-      category: "#7c3aed",
-      function: "#b45309",
-      phrase: "#2563eb",
-      structure: "#4d7c0f",
-      phenomenon: "#c2410c",
-      artifact: "#334155"
+      concept: "#00856f",
+      distinction: "#c52f52",
+      category: "#6d4aff",
+      function: "#a85512",
+      phrase: "#0b6bcb",
+      structure: "#4f7f16",
+      phenomenon: "#d15b1f",
+      artifact: "#526070"
     };
 
     const state = {
@@ -431,57 +550,134 @@
       });
     }
 
+    function typeRank(type) {
+      const index = TYPE_ORDER.indexOf(type);
+      return index === -1 ? TYPE_ORDER.length : index;
+    }
+
+    function edgeKey(edge) {
+      return `${edge.type}|${edge.source}|${edge.target}`;
+    }
+
+    function selectedNeighborhood(edges) {
+      if (!state.selectedId) {
+        return { nodeIds: new Set(), edgeKeys: new Set() };
+      }
+      const nodeIds = new Set([state.selectedId]);
+      const edgeKeys = new Set();
+      edges.forEach((edge) => {
+        if (edge.source === state.selectedId || edge.target === state.selectedId) {
+          nodeIds.add(edge.source);
+          nodeIds.add(edge.target);
+          edgeKeys.add(edgeKey(edge));
+        }
+      });
+      return { nodeIds, edgeKeys };
+    }
+
+    function truncateLabel(label, width) {
+      const max = Math.max(8, Math.floor((width - 46) / 7));
+      return label.length > max ? `${label.slice(0, max - 1)}...` : label;
+    }
+
     function layout(nodes) {
       const graphEl = byId("graph");
       const width = graphEl.clientWidth || 900;
       const height = graphEl.clientHeight || 700;
       const columns = LEVEL_ORDER.filter((level) => nodes.some((node) => node.level === level));
-      const xStep = width / Math.max(columns.length, 1);
+      const margin = { top: 78, right: 32, bottom: 42, left: 32 };
+      const innerWidth = Math.max(1, width - margin.left - margin.right);
+      const innerHeight = Math.max(1, height - margin.top - margin.bottom);
+      const xStep = innerWidth / Math.max(columns.length, 1);
+      const nodeWidth = Math.max(96, Math.min(NODE_WIDTH, xStep - 18));
       const positions = new Map();
+      const bands = [];
 
       columns.forEach((level, columnIndex) => {
+        const xStart = margin.left + xStep * columnIndex;
+        const xEnd = columnIndex === columns.length - 1 ? width - margin.right : margin.left + xStep * (columnIndex + 1);
+        const x = Math.max(nodeWidth / 2 + 14, Math.min(width - nodeWidth / 2 - 14, xStart + xStep / 2));
+        bands.push({ level, xStart, xEnd, x });
         const columnNodes = nodes
           .filter((node) => node.level === level)
-          .sort((a, b) => a.type.localeCompare(b.type) || a.label.localeCompare(b.label));
-        const yStep = height / (columnNodes.length + 1);
+          .sort((a, b) => typeRank(a.type) - typeRank(b.type) || a.label.localeCompare(b.label));
+        const yStep = innerHeight / (columnNodes.length + 1);
         columnNodes.forEach((node, rowIndex) => {
           positions.set(node.id, {
-            x: Math.max(80, Math.min(width - 80, xStep * columnIndex + xStep / 2)),
-            y: Math.max(44, Math.min(height - 44, yStep * (rowIndex + 1)))
+            x,
+            y: Math.max(margin.top + NODE_HEIGHT, Math.min(height - margin.bottom, margin.top + yStep * (rowIndex + 1)))
           });
         });
       });
 
-      return { width, height, positions };
+      return { width, height, positions, bands, nodeWidth };
+    }
+
+    function edgePath(source, target, nodeWidth, edgeIndex) {
+      const sameColumn = Math.abs(source.x - target.x) < 8;
+      if (sameColumn) {
+        const side = edgeIndex % 2 === 0 ? -1 : 1;
+        const x1 = source.x + side * (nodeWidth / 2);
+        const x2 = target.x + side * (nodeWidth / 2);
+        const bend = side * (42 + (edgeIndex % 4) * 8);
+        return `M ${x1} ${source.y} C ${x1 + bend} ${source.y}, ${x2 + bend} ${target.y}, ${x2} ${target.y}`;
+      }
+      const direction = target.x > source.x ? 1 : -1;
+      const x1 = source.x + direction * (nodeWidth / 2);
+      const x2 = target.x - direction * (nodeWidth / 2);
+      const mid = (x1 + x2) / 2;
+      return `M ${x1} ${source.y} C ${mid} ${source.y}, ${mid} ${target.y}, ${x2} ${target.y}`;
     }
 
     function renderGraph(nodes) {
       const svg = byId("graph");
       const nodeIds = new Set(nodes.map((node) => node.id));
-      const { width, height, positions } = layout(nodes);
+      const { width, height, positions, bands, nodeWidth } = layout(nodes);
       const edges = state.graph.edges.filter((edge) => nodeIds.has(edge.source) && nodeIds.has(edge.target));
+      const neighborhood = selectedNeighborhood(edges);
       svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
 
-      const edgeMarkup = edges.map((edge) => {
+      const markerMarkup = Object.entries(EDGE_COLORS).map(([type, color]) => `
+        <marker id="arrow-${type}" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L8,3 L0,6 Z" fill="${color}"></path>
+        </marker>
+      `).join("");
+
+      const bandMarkup = bands.map((band) => `
+        <g>
+          <rect class="level-band" x="${band.xStart}" y="0" width="${Math.max(1, band.xEnd - band.xStart)}" height="${height}"></rect>
+          <line class="level-rule" x1="${band.xStart}" y1="0" x2="${band.xStart}" y2="${height}"></line>
+          <text class="level-label" x="${band.x + 1}" y="57" text-anchor="middle">${escapeHtml(band.level)}</text>
+        </g>
+      `).join("");
+
+      const edgeMarkup = edges.map((edge, edgeIndex) => {
         const source = positions.get(edge.source);
         const target = positions.get(edge.target);
         if (!source || !target) return "";
-        return `<line class="edge ${escapeHtml(edge.type)}" x1="${source.x}" y1="${source.y}" x2="${target.x}" y2="${target.y}"><title>${escapeHtml(edge.type)}: ${escapeHtml(labelFor(edge.source))} -> ${escapeHtml(labelFor(edge.target))}</title></line>`;
+        const isNeighbor = neighborhood.edgeKeys.has(edgeKey(edge));
+        const isFaded = state.selectedId && !isNeighbor;
+        const marker = DIRECTED_EDGE_TYPES.has(edge.type) ? ` marker-end="url(#arrow-${edge.type})"` : "";
+        return `<path class="edge ${escapeHtml(edge.type)} ${isNeighbor ? "neighbor" : ""} ${isFaded ? "faded" : ""}" d="${edgePath(source, target, nodeWidth, edgeIndex)}"${marker}><title>${escapeHtml(edge.type)}: ${escapeHtml(labelFor(edge.source))} -> ${escapeHtml(labelFor(edge.target))}</title></path>`;
       }).join("");
 
       const nodeMarkup = nodes.map((node) => {
         const position = positions.get(node.id);
-        const label = node.label.length > 18 ? `${node.label.slice(0, 17)}...` : node.label;
+        const label = truncateLabel(node.label, nodeWidth);
+        const isSelected = node.id === state.selectedId;
+        const isNeighbor = neighborhood.nodeIds.has(node.id);
+        const isFaded = state.selectedId && !isNeighbor;
         return `
-          <g class="node ${node.id === state.selectedId ? "selected" : ""}" data-id="${escapeHtml(node.id)}" transform="translate(${position.x}, ${position.y})">
-            <circle r="15" fill="${TYPE_COLORS[node.type] || "#555"}"></circle>
-            <text x="21" y="4">${escapeHtml(label)}</text>
+          <g class="node ${isSelected ? "selected" : ""} ${isNeighbor && !isSelected ? "neighbor" : ""} ${isFaded ? "faded" : ""}" data-id="${escapeHtml(node.id)}" transform="translate(${position.x}, ${position.y})">
+            <rect class="node-card" x="${-nodeWidth / 2}" y="${-NODE_HEIGHT / 2}" width="${nodeWidth}" height="${NODE_HEIGHT}" rx="7"></rect>
+            <circle r="8" cx="${-nodeWidth / 2 + 17}" cy="0" fill="${TYPE_COLORS[node.type] || "#555"}"></circle>
+            <text x="${-nodeWidth / 2 + 32}" y="4">${escapeHtml(label)}</text>
             <title>${escapeHtml(node.label)} (${escapeHtml(node.type)}, ${escapeHtml(node.level)})</title>
           </g>
         `;
       }).join("");
 
-      svg.innerHTML = `<g>${edgeMarkup}</g><g>${nodeMarkup}</g>`;
+      svg.innerHTML = `<defs>${markerMarkup}</defs><g>${bandMarkup}</g><g>${edgeMarkup}</g><g>${nodeMarkup}</g>`;
       svg.querySelectorAll(".node[data-id]").forEach((group) => {
         group.addEventListener("click", () => selectNode(group.dataset.id));
       });
@@ -513,7 +709,9 @@
         </div>
         <p>${escapeHtml(node.description)}</p>
         <div class="field"><h3>Prerequisites</h3>${relationList(node, "prerequisites")}</div>
+        <div class="field"><h3>Depends On</h3>${relationList(node, "depends_on")}</div>
         <div class="field"><h3>Confusables</h3>${relationList(node, "confusables")}</div>
+        <div class="field"><h3>Applies To</h3>${relationList(node, "applies_to")}</div>
         <div class="field"><h3>Diagnostics</h3><ul class="plain-list">${diagnostics}</ul></div>
         <div class="field"><h3>Examples</h3><ul class="plain-list">${examples}</ul></div>
         <div class="field"><h3>Mastery Tasks</h3><ul class="plain-list">${tasks}</ul></div>

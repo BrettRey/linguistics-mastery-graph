@@ -32,6 +32,18 @@
       "locator": "Created for this graph; not empirical attestations."
     },
     {
+      "id": "grammaticality-de-idealized",
+      "kind": "paper",
+      "title": "Grammaticality de-idealized",
+      "locator": "papers/active/grammaticality-de-idealized"
+    },
+    {
+      "id": "language-landscapes",
+      "kind": "book",
+      "title": "Language Landscapes",
+      "locator": "books/forthcoming/language-landscapes"
+    },
+    {
       "id": "lingputation-registry-cgelbank",
       "kind": "registry",
       "title": "CGELBank core category/function codebook",
@@ -411,18 +423,21 @@
       "type": "concept",
       "label": "Grammar",
       "level": "foundation",
-      "description": "The system of structural regularities that licenses and constrains linguistic expressions.",
+      "description": "The system of structural regularities in a language variety that licenses and constrains linguistic expressions.",
       "prerequisites": [
-        "concept.language"
+        "concept.language",
+        "concept.variety"
       ],
       "confusables": [
-        "concept.syntax"
+        "concept.syntax",
+        "concept.grammaticality",
+        "concept.standard-variety"
       ],
       "diagnostics": [
         {
           "id": "descriptive-vs-prescriptive",
           "prompt": "Decide whether a claim describes a pattern or recommends a social norm.",
-          "expected_use": "Classify descriptive grammar claims separately from prescriptive usage advice."
+          "expected_use": "Classify descriptive grammar claims separately from prescriptive usage advice, while naming the target variety where relevant."
         }
       ],
       "examples": [
@@ -438,15 +453,65 @@
           "id": "classify-grammar-claim",
           "kind": "contrast",
           "prompt": "Contrast a descriptive grammar statement with a prescriptive rule about the same sentence.",
-          "success_criteria": "Keeps social evaluation separate from structural licensing."
+          "success_criteria": "Keeps social evaluation separate from structural licensing and does not collapse grammar into Standard English."
         }
       ],
       "sources": [
         "cgel",
+        "language-landscapes",
         "constructed"
       ],
       "tags": [
         "foundation"
+      ]
+    },
+    {
+      "id": "concept.grammaticality",
+      "type": "concept",
+      "label": "Grammaticality",
+      "level": "foundation",
+      "description": "The licensing status of a construction relative to accepted form-meaning or form-value pairings in a language community, distinct from raw acceptability, frequency, meaningfulness, and standardness.",
+      "prerequisites": [
+        "concept.grammar",
+        "concept.variety"
+      ],
+      "confusables": [
+        "concept.grammar",
+        "concept.standard-variety",
+        "concept.syntax"
+      ],
+      "diagnostics": [
+        {
+          "id": "target-vs-evidence",
+          "prompt": "Separate the grammaticality target from evidence channels such as judgments, production, repair, or classroom correction.",
+          "expected_use": "Treat reported acceptability and production as evidence about licensing, not as automatic equivalents of grammaticality."
+        }
+      ],
+      "examples": [
+        {
+          "text": "The square idea slept quickly.",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed sentence for separating syntactic well-formedness from ordinary plausibility."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "separate-grammaticality-neighbors",
+          "kind": "contrast",
+          "prompt": "For a disputed sentence, separate grammaticality from standardness, meaningfulness, frequency, and first-pass acceptability.",
+          "success_criteria": "States the target variety or community and keeps the licensing claim distinct from evidence channels and social evaluation."
+        }
+      ],
+      "sources": [
+        "language-landscapes",
+        "grammaticality-de-idealized",
+        "constructed"
+      ],
+      "tags": [
+        "foundation",
+        "grammaticality",
+        "variation"
       ]
     },
     {
@@ -457,7 +522,8 @@
       "description": "A system of linguistic forms and patterns used for communication and social action.",
       "prerequisites": [],
       "confusables": [
-        "concept.grammar"
+        "concept.grammar",
+        "concept.variety"
       ],
       "diagnostics": [
         {
@@ -488,6 +554,53 @@
       ],
       "tags": [
         "foundation"
+      ]
+    },
+    {
+      "id": "concept.standard-variety",
+      "type": "concept",
+      "label": "Standard Variety",
+      "level": "foundation",
+      "description": "An institutionally backed variety treated as a default for formal, educational, or professional contexts, without being inherently superior to other varieties.",
+      "prerequisites": [
+        "concept.variety"
+      ],
+      "confusables": [
+        "concept.variety",
+        "concept.grammar",
+        "concept.grammaticality"
+      ],
+      "diagnostics": [
+        {
+          "id": "standard-not-better",
+          "prompt": "Ask whether the issue is institutional standardness rather than structural grammaticality.",
+          "expected_use": "Identify Standard English as a socially backed target variety, not as a synonym for grammar, correctness, or quality."
+        }
+      ],
+      "examples": [
+        {
+          "text": "Mia and I arrived early.",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed example of a form suitable for Standard English comparison."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "standard-vs-grammatical",
+          "kind": "contrast",
+          "prompt": "Explain how a form can be non-standard without being treated as simply ungrammatical.",
+          "success_criteria": "Separates institutional or classroom target norms from the broader question of variety-relative grammaticality."
+        }
+      ],
+      "sources": [
+        "language-landscapes",
+        "constructed"
+      ],
+      "tags": [
+        "foundation",
+        "standard",
+        "variation"
       ]
     },
     {
@@ -532,6 +645,53 @@
       "tags": [
         "foundation",
         "syntax"
+      ]
+    },
+    {
+      "id": "concept.variety",
+      "type": "concept",
+      "label": "Language Variety",
+      "level": "foundation",
+      "description": "A socially situated pattern of language use associated with a community, region, register, or situation.",
+      "prerequisites": [
+        "concept.language"
+      ],
+      "confusables": [
+        "concept.language",
+        "concept.grammar",
+        "concept.standard-variety"
+      ],
+      "diagnostics": [
+        {
+          "id": "community-scope",
+          "prompt": "Ask which community, audience, register, or situation supplies the relevant linguistic pattern.",
+          "expected_use": "Treat the variety as the target of description rather than assuming one undifferentiated language system."
+        }
+      ],
+      "examples": [
+        {
+          "text": "I seen it yesterday.",
+          "kind": "constructed",
+          "source_id": "constructed",
+          "note": "Constructed form for asking which variety or audience supplies the relevant norm."
+        }
+      ],
+      "mastery_tasks": [
+        {
+          "id": "identify-target-variety",
+          "kind": "apply",
+          "prompt": "Given a disputed form, state the target variety or audience before judging it.",
+          "success_criteria": "Names the relevant community or situation and avoids treating Standard English as the whole language."
+        }
+      ],
+      "sources": [
+        "language-landscapes",
+        "constructed"
+      ],
+      "tags": [
+        "foundation",
+        "variation",
+        "standard"
       ]
     },
     {
@@ -690,7 +850,7 @@
       "type": "function",
       "label": "Head Function",
       "level": "core",
-      "description": "The function borne by the central element that determines the distributional character of a headed construction.",
+      "description": "The function borne by the central element or projection that determines the distributional character of a headed construction, including the VP in this graph's treatment of simple verbal clauses.",
       "prerequisites": [
         "distinction.category-function"
       ],
@@ -699,7 +859,8 @@
         "category.phrasal-category"
       ],
       "applies_to": [
-        "concept.constituent"
+        "concept.constituent",
+        "phrase.clause"
       ],
       "diagnostics": [
         {
@@ -720,8 +881,8 @@
         {
           "id": "find-head",
           "kind": "identify",
-          "prompt": "Find the head in an NP, VP, and PP and state the category of each headed phrase.",
-          "success_criteria": "Assigns Head as a function and separately gives the category of the head and phrase."
+          "prompt": "Find the head in an NP, VP, PP, and simple clause and state the category of each headed phrase.",
+          "success_criteria": "Assigns Head as a function and separately gives the category of the head and phrase, without introducing a clause-only head function."
         }
       ],
       "sources": [
@@ -839,7 +1000,7 @@
       "type": "function",
       "label": "Subject Function",
       "level": "core",
-      "description": "A clause-level function associated with the subject position and subject-predicate organization.",
+      "description": "A clause-level dependent function associated with the subject position, distinct from both NP category and the clause's Head-bearing VP.",
       "prerequisites": [
         "distinction.category-function",
         "phrase.clause",
@@ -889,20 +1050,24 @@
       "type": "phrase",
       "label": "Clause",
       "level": "core",
-      "description": "A clause-level constituent built around predication, typically involving subject and predicator structure.",
+      "description": "A clause-level constituent organized around a verbal Head projection and clause-level dependents such as Subject.",
       "prerequisites": [
         "category.phrasal-category",
         "phrase.vp"
       ],
+      "depends_on": [
+        "function.head"
+      ],
       "confusables": [
         "phrase.vp",
-        "function.subject"
+        "function.subject",
+        "function.head"
       ],
       "diagnostics": [
         {
-          "id": "subject-predicate-structure",
-          "prompt": "Ask whether the unit has clause-level predication rather than only a VP.",
-          "expected_use": "Distinguish whole clauses from their VP heads."
+          "id": "clause-head-structure",
+          "prompt": "Ask whether the unit is the whole verbal-headed clause rather than only the VP.",
+          "expected_use": "Distinguish whole clauses from their VP heads without adding a clause-only Predicator function."
         }
       ],
       "examples": [
@@ -917,8 +1082,8 @@
         {
           "id": "clause-vs-vp",
           "kind": "contrast",
-          "prompt": "Identify the clause and the VP in a short example and explain the boundary difference.",
-          "success_criteria": "Separates whole-clause structure from the VP projection."
+          "prompt": "Identify the clause and the VP in a short example and explain the boundary and function differences.",
+          "success_criteria": "Separates whole-clause structure from the VP projection and treats Head as the relevant function."
         }
       ],
       "sources": [
@@ -1076,7 +1241,7 @@
       "type": "phrase",
       "label": "Verb Phrase",
       "level": "core",
-      "description": "A phrase headed by a verb, often functioning as head within clause structure.",
+      "description": "A phrase headed by a verb, able to bear Head function within simple clause structure.",
       "prerequisites": [
         "category.phrasal-category",
         "category.verb"
@@ -1104,8 +1269,8 @@
         {
           "id": "vp-boundary",
           "kind": "annotate",
-          "prompt": "Mark the VP in a simple clause and distinguish it from the whole clause.",
-          "success_criteria": "Includes the verbal projection and excludes the subject when the target is VP."
+          "prompt": "Mark the VP in a simple clause, explain its Head function there, and distinguish it from the whole clause.",
+          "success_criteria": "Includes the verbal projection, assigns Head as a function where appropriate, and excludes the subject when the target is VP."
         }
       ],
       "sources": [
@@ -1124,7 +1289,9 @@
       "level": "intermediate",
       "description": "A tree configuration where a node has two children, commonly used for head-dependent structure.",
       "prerequisites": [
-        "concept.constituent",
+        "concept.constituent"
+      ],
+      "depends_on": [
         "function.head"
       ],
       "confusables": [
@@ -1169,7 +1336,9 @@
       "level": "intermediate",
       "description": "A structure joining coordinate elements; in CGELBank it is treated as a non-headed category in the core codebook.",
       "prerequisites": [
-        "concept.constituent",
+        "concept.constituent"
+      ],
+      "depends_on": [
         "distinction.category-function"
       ],
       "confusables": [
@@ -1379,6 +1548,12 @@
       "target": "concept.constituent"
     },
     {
+      "id": "applies-to.function.head.phrase.clause",
+      "type": "applies_to",
+      "source": "function.head",
+      "target": "phrase.clause"
+    },
+    {
       "id": "applies-to.function.modifier.concept.constituent",
       "type": "applies_to",
       "source": "function.modifier",
@@ -1517,16 +1692,58 @@
       "target": "phrase.vp"
     },
     {
+      "id": "contrasts-with.concept.grammar.concept.grammaticality",
+      "type": "contrasts_with",
+      "source": "concept.grammar",
+      "target": "concept.grammaticality"
+    },
+    {
       "id": "contrasts-with.concept.grammar.concept.language",
       "type": "contrasts_with",
       "source": "concept.grammar",
       "target": "concept.language"
     },
     {
+      "id": "contrasts-with.concept.grammar.concept.standard-variety",
+      "type": "contrasts_with",
+      "source": "concept.grammar",
+      "target": "concept.standard-variety"
+    },
+    {
       "id": "contrasts-with.concept.grammar.concept.syntax",
       "type": "contrasts_with",
       "source": "concept.grammar",
       "target": "concept.syntax"
+    },
+    {
+      "id": "contrasts-with.concept.grammar.concept.variety",
+      "type": "contrasts_with",
+      "source": "concept.grammar",
+      "target": "concept.variety"
+    },
+    {
+      "id": "contrasts-with.concept.grammaticality.concept.standard-variety",
+      "type": "contrasts_with",
+      "source": "concept.grammaticality",
+      "target": "concept.standard-variety"
+    },
+    {
+      "id": "contrasts-with.concept.grammaticality.concept.syntax",
+      "type": "contrasts_with",
+      "source": "concept.grammaticality",
+      "target": "concept.syntax"
+    },
+    {
+      "id": "contrasts-with.concept.language.concept.variety",
+      "type": "contrasts_with",
+      "source": "concept.language",
+      "target": "concept.variety"
+    },
+    {
+      "id": "contrasts-with.concept.standard-variety.concept.variety",
+      "type": "contrasts_with",
+      "source": "concept.standard-variety",
+      "target": "concept.variety"
     },
     {
       "id": "contrasts-with.distinction.category-function.function.head",
@@ -1557,6 +1774,12 @@
       "type": "contrasts_with",
       "source": "function.determiner",
       "target": "function.modifier"
+    },
+    {
+      "id": "contrasts-with.function.head.phrase.clause",
+      "type": "contrasts_with",
+      "source": "function.head",
+      "target": "phrase.clause"
     },
     {
       "id": "contrasts-with.function.head.structure.coordination",
@@ -1641,6 +1864,24 @@
       "type": "contrasts_with",
       "source": "structure.projection-spine",
       "target": "structure.unary-branching"
+    },
+    {
+      "id": "depends-on.phrase.clause.function.head",
+      "type": "depends_on",
+      "source": "phrase.clause",
+      "target": "function.head"
+    },
+    {
+      "id": "depends-on.structure.binary-branching.function.head",
+      "type": "depends_on",
+      "source": "structure.binary-branching",
+      "target": "function.head"
+    },
+    {
+      "id": "depends-on.structure.coordination.distinction.category-function",
+      "type": "depends_on",
+      "source": "structure.coordination",
+      "target": "distinction.category-function"
     },
     {
       "id": "prerequisite-of.artifact.cgelbank.structure.gap",
@@ -1763,6 +2004,12 @@
       "target": "structure.coordination"
     },
     {
+      "id": "prerequisite-of.concept.grammar.concept.grammaticality",
+      "type": "prerequisite_of",
+      "source": "concept.grammar",
+      "target": "concept.grammaticality"
+    },
+    {
       "id": "prerequisite-of.concept.grammar.concept.syntax",
       "type": "prerequisite_of",
       "source": "concept.grammar",
@@ -1775,10 +2022,34 @@
       "target": "concept.grammar"
     },
     {
+      "id": "prerequisite-of.concept.language.concept.variety",
+      "type": "prerequisite_of",
+      "source": "concept.language",
+      "target": "concept.variety"
+    },
+    {
       "id": "prerequisite-of.concept.syntax.concept.constituent",
       "type": "prerequisite_of",
       "source": "concept.syntax",
       "target": "concept.constituent"
+    },
+    {
+      "id": "prerequisite-of.concept.variety.concept.grammar",
+      "type": "prerequisite_of",
+      "source": "concept.variety",
+      "target": "concept.grammar"
+    },
+    {
+      "id": "prerequisite-of.concept.variety.concept.grammaticality",
+      "type": "prerequisite_of",
+      "source": "concept.variety",
+      "target": "concept.grammaticality"
+    },
+    {
+      "id": "prerequisite-of.concept.variety.concept.standard-variety",
+      "type": "prerequisite_of",
+      "source": "concept.variety",
+      "target": "concept.standard-variety"
     },
     {
       "id": "prerequisite-of.distinction.category-function.artifact.cgelbank",
@@ -1835,12 +2106,6 @@
       "target": "function.subject"
     },
     {
-      "id": "prerequisite-of.distinction.category-function.structure.coordination",
-      "type": "prerequisite_of",
-      "source": "distinction.category-function",
-      "target": "structure.coordination"
-    },
-    {
       "id": "prerequisite-of.function.complement.function.object",
       "type": "prerequisite_of",
       "source": "function.complement",
@@ -1857,12 +2122,6 @@
       "type": "prerequisite_of",
       "source": "function.head",
       "target": "function.modifier"
-    },
-    {
-      "id": "prerequisite-of.function.head.structure.binary-branching",
-      "type": "prerequisite_of",
-      "source": "function.head",
-      "target": "structure.binary-branching"
     },
     {
       "id": "prerequisite-of.function.head.structure.projection-spine",
